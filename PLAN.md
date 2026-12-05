@@ -65,6 +65,18 @@ The deposit is therefore a two-minute action in his own browser: sign in to Zeno
 Settings → GitHub, flip `batestguy/food-insecurity-nigeria` on, then cut the release; Zenodo reads
 `.zenodo.json` for the metadata, which is already written and validated. Nothing was released.
 
+**Submission attempted 2026-12-05 — blocked at authentication, not at the form.** The journal does **not**
+use Editorial Manager: `editorialmanager.com/foodsec` redirects to the Aries corporate homepage. The real
+entry point is Springer Nature's Snapp system, `submission.springernature.com/new-submission/12571/3`
+(submission type `3`), which returns *"Log in, or register a new account to continue with your submission to
+Food Security"* with three routes: e-mail address + Continue, Continue with Google, Continue with ORCID.
+None can be taken automatically. The e-mail route needs the Springer Nature password, the ORCID route needs
+the ORCID password (ORCID pre-fills `jzbannister@atbu.edu.ng` but nothing else), and the Google route hits
+`accounts.google.com` with an **empty** sign-in field — the saved mail profile holds no live Google session,
+so there is no way in without a secret only the author possesses. A headed browser is therefore left open on
+that page with the address filled in. Everything the form will ask for is staged on disk; the form itself has
+not been seen beyond the gate.
+
 **Next actions, in order.** (1) Supply a photograph and confirm Wakefield's current address. (2) Confirm the
 ethics sentence. (3) Amend the DHS project description. (4) Enable the Zenodo integration and cut the
 release. (5) Submit to *Food Security* as a Research Article, with the manuscript, the LaTeX source, the
