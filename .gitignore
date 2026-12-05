@@ -51,3 +51,21 @@ renv/library/
 *.zip
 *.gpkg
 *.rds
+
+# Working media and screenshots: local demonstrations, not part of the paper.
+# The walkthrough's soundtrack is a commercial recording, so the file must never
+# be pushed; the silent master is regenerable from build_walk.py.
+*.mp4
+*.aac
+*.mp3
+draft_inspect.png
+gmail_before_send.png
+gmail_after_send.png
+sent_check.png
+*.pdf.bak
+
+# A downloaded copy of the submitted PDF, kept local; the paper itself is paper.pdf
+Zachary SharpBounds FoodInsecurity Nigeria.pdf
+
+# Browser automation artefacts
+output/playwright/

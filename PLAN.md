@@ -5,8 +5,70 @@ where the work actually stands, what each phase must produce, and what to do whe
 
 Update it whenever a ticket finishes. If a phase changes status, the change goes here first.
 
-Last updated: 2026-11-24, after the four figures were inspected and repaired, the Discussion was drafted
-(T29), and five layout faults found in the built PDF were fixed.
+Last updated: 2026-12-05, when a second, reformatted version of the manuscript was prepared for
+*Food Security* (Springer) in `docs/submission-food-security/`.
+
+---
+
+## 2026-12-05 — Food Security version prepared (venue change in preparation, not yet executed)
+
+**Decision of record: the venue is now *Food Security* (Springer, ISSN 1876-4517).** The Journal of
+Mathematical Sciences (NMC Abuja) call for papers was **cancelled** — that, not a lost e-mail, is why the
+2026-11-24 submission drew no reply. The NMC route is closed, so no withdrawal is needed and no letter was
+sent; `nmc-status-email.txt` was deleted as obsolete. *Food Security* is free on the subscription route,
+36 days median to first decision, and has published the closest small-area food-insecurity work
+(`10.1007/s12571-024-01494-5`). Nothing has been sent to Springer yet: the paper cannot be described as
+unpublished-elsewhere until the author says the NMC route is abandoned, which the cancellation settles, but
+the biography, photograph and reviewer addresses below do not exist yet.
+
+**What was built.** `docs/submission-food-security/` — 19 pp, exit 0, no LaTeX warnings, no overfull
+boxes, no undefined references; `supplementary.pdf` 7 pp on the same build. The NMC files in
+`docs/manuscript/` and `paper.pdf` are unchanged.
+
+| change | why |
+|---|---|
+| line numbers added (`lineno`) | mandatory; without them Springer returns the manuscript |
+| abstract to one paragraph, 236 words | the journal forbids successive paragraphs; 150–250 allowed |
+| Methods renamed "Materials and Methods"; **Conclusions section removed**, its content absorbed into Discussion | the prescribed Research Article format has no Conclusions section |
+| proofs moved to `supplementary.tex` | body now **6,770 words** against "approximately 8,000" |
+| keywords 7 → 5; running title added; British spelling throughout | journal requirements |
+| Declarations split into Funding / Competing interests / Ethics / Consent / Data / Code / Contributions / Acknowledgements | journal requirements |
+| `cover-letter.txt`, `suggested-reviewers.txt`, `author-bio-TEMPLATE.txt` | submission materials the journal requires |
+
+**`lineno.sty` is vendored** in that directory: this TinyTeX has no working `tlmgr` (pubkey missing), so
+the package was fetched from CTAN and sits beside `main.tex`. The NMC build never needed it.
+
+**What this does not do.** It does not create a Springer account. **AI-use disclosure: declined by the
+author on 2026-12-05** — no statement is made in the manuscript and the question is closed.
+
+**Biography, final 2026-12-05.** `author-bio.txt`, 107 words, no blanks: Senior Statistician, Academic
+Planning and Quality Assurance, Abubakar Tafawa Balewa University. The degrees sentence was removed rather
+than left blank — the paper does not establish them and none may be asserted; the note in the file says how
+to add one sentence back if the author wants it. The photograph is still the author's to supply.
+
+**Reviewer list, verified 2026-12-05 — the first draft named a dead man.** Dr Hukum Chandra (ICAR-IASRI)
+was suggested as the food-insecurity reviewer; ICAR-IASRI's Annual Report 2022 records a posthumous
+certificate of appreciation to him and its project table lists him as "expired as on 26.04.2021", and the
+ISI runs a Hukum Chandra Memorial Prize for 2026. A memorial biography still circulating in the present
+tense is what made the error easy. Two further corrections came from the same pass: **Wakefield moved from
+the University of Washington to UBC on 1 September 2026** (UW now lists him only as Affiliate Professor,
+and still publishes `jonno@uw.edu`), and the closest paper's first author is **Erick** A. Chacón-Montalván,
+not Emanuele — Emanuele Giorgi is his co-author, and the earlier draft had merged the two names. Chandra is
+replaced by Giorgi (Birmingham, `e.giorgi@bham.ac.uk`, from his own CV dated 2026-10-22); Chacón-Montalván's
+address `erick.chaconmontalvan@wur.nl` comes from the CRAN record of `spifa` (2026-10-22), which also shows he
+has moved from KAUST to Wageningen. Every name in `suggested-reviewers.txt` now carries its source.
+
+**Zenodo DOI: blocked on the author, not on the repository.** The GitHub account is authenticated as
+`batestguy` and no release exists, but the repository has **no webhooks at all**, so the Zenodo integration is
+not enabled and a release cut today would mint no DOI — it would only publish a version with no identifier.
+The deposit is therefore a two-minute action in his own browser: sign in to Zenodo with GitHub, open
+Settings → GitHub, flip `batestguy/food-insecurity-nigeria` on, then cut the release; Zenodo reads
+`.zenodo.json` for the metadata, which is already written and validated. Nothing was released.
+
+**Next actions, in order.** (1) Supply a photograph and confirm Wakefield's current address. (2) Confirm the
+ethics sentence. (3) Amend the DHS project description. (4) Enable the Zenodo integration and cut the
+release. (5) Submit to *Food Security* as a Research Article, with the manuscript, the LaTeX source, the
+Supplementary Information and the cover letter.
 
 ---
 
@@ -294,7 +356,8 @@ position rests on one paper read in full, two abstracts, and one paper that coul
 | P7d | Theory: sharp bounds, proofs | **done 2026-11-23** | `docs/theory.tex`, `scripts/theory_counts.R` |
 | P8 | Benchmarks: gradient boosting, spatial random forest | **optional, not done** | — |
 | P9 | Manuscript | **part done** — Intro, Methods, theory, Results, Discussion written; Conclusions, Declaration, abstract, references outstanding | `docs/manuscript/` |
-| P10 | Submission compliance: DHS amendment, email to the editor | **SENT 2026-11-24, first to a mistyped address, then resent to the correct one** — `nmcmathsprog@gmail.com` (note: one `m` after the `n`; the poster was misread as `nmmcmathsprog`, corrected in the letter and both sender scripts). No reply yet. DHS amendment still outstanding | — |
+| P10 | Submission compliance: DHS amendment, email to the editor | **CLOSED 2026-12-05 — the NMC call for papers was cancelled.** The paper was sent 2026-11-24 (`nmcmathsprog@gmail.com`, one `m`, after a typo) and never answered; the cancellation explains the silence, not a lost mail. `submission-email.txt` and the two sender scripts are kept as the record only. DHS amendment still outstanding, now a condition of the Food Security submission | — |
+| P11 | **The venue: *Food Security* (Springer)** — NMC call cancelled, route dead | **built 2026-12-05, submission-ready; not yet submitted** — `docs/submission-food-security/`, 19 pp + 7 pp SI, 6,770 body words; biography final (107 w) and reviewer list verified, both 2026-12-05. Blocked only on a photograph, one reviewer address, the ethics sentence, and the Zenodo switch | `docs/submission-food-security/` |
 
 ---
 

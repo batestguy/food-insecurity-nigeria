@@ -1,0 +1,74 @@
+SUGGESTED REVIEWERS — Food Security submission
+
+The journal requires this list at submission. Each person is identified by a work
+this paper cites or engages, so the reason for suggesting them is checkable. Every
+affiliation and address below was checked against a live institutional or
+publisher page on 2026-12-05; the source is named in each entry. Nothing here is
+from memory, and no address is guessed. None is at the author's institution and
+none has co-authored with the author.
+
+1. Prof. Jonathan Wakefield — University of British Columbia
+   Department of Statistics, UBC, Vancouver (joined 1 September 2026 as an Eddie
+   Goldenberg Research Chair of Canada). Still listed by the University of
+   Washington as Affiliate Professor of Statistics, having held the joint
+   Statistics/Biostatistics chair there 1999–2026.
+   Address: jonno@uw.edu — the address on his current UW affiliate page and his own
+   faculty page (faculty.washington.edu/jonno). A UBC address may now exist;
+   substitute it if the UBC directory confirms one.
+   Why: small-area estimation of health and nutrition prevalence from complex
+   survey data, and unit-level models — the estimator family this paper uses and
+   the one it is compared against (10.1093/jssam/smaf037).
+
+2. Dr Erick A. Chacón-Montalván — Wageningen University (KAUST at time of writing)
+   CEMSE Division, King Abdullah University of Science and Technology, Thuwal, at
+   the time of 10.1214/25-aoas2072; the CRAN package `spifa` (published
+   2026-10-22) carrying that paper's method lists him as maintainer at Wageningen.
+   Address: erick.chaconmontalvan@wur.nl, from that CRAN package record.
+   Why: first author of the closest published spatial model of food insecurity
+   from household experience items (10.1214/25-aoas2072). The paper's novelty
+   claim is written around what that work does and does not report, so its author
+   is the best-placed critic of it.
+
+3. Prof. Emanuele Giorgi — University of Birmingham
+   Professor of Statistical Science (125th Anniversary Chair) and lead of the
+   Geostatistics for Population Health group, Department of Applied Health
+   Sciences, since October 2025; Honorary Professor at Lancaster's CHICAS.
+   Address: e.giorgi@bham.ac.uk, from his own CV (dated 2026-10-22) and the HDR UK
+   Midlands profile.
+   Why: geostatistical prevalence mapping for low- and middle-income countries,
+   and a co-author of 10.1214/25-aoas2072 — the model-based mapping tradition this
+   paper's spatial cross-validation is measured against.
+
+Optional fourth, if the editor wants the computational opinion:
+
+4. Prof. Paula Moraga — King Abdullah University of Science and Technology
+   CEMSE Division, KAUST, Thuwal, Saudi Arabia.
+   Address: paula.moraga@kaust.edu.sa, from the author block of 10.1214/25-aoas2072.
+   Why: spatial and spatio-temporal Bayesian modelling of prevalence surfaces, and
+   the INLA/BYM2 computational side the paper's diagnostics rest on. Note she
+   co-authors with (2), so suggest both only if the editor asks for more names.
+
+--------------------------------------------------------------------------
+
+Removed from the previous draft, and why — do not reinstate without new evidence
+
+Dr Hukum Chandra, ICAR-IASRI, was in the first draft of this list. He is no longer
+alive: ICAR-IASRI's Annual Report 2022 carries a posthumous certificate of
+appreciation to "Dr. Hukum Chandra", and its project record lists him as "expired
+as on 26.04.2021"; the ISI advertises a Hukum Chandra Memorial Prize for 2026. A
+memorial biography circulating on the ISI site still describes him in the present
+tense, which is what made the error easy — it is a prize citation, not a current
+affiliation.
+
+The same check changed two other entries. Wakefield has moved from Washington to
+UBC. Chacón-Montalván's first name is Erick, not Emanuele — Emanuele is Giorgi,
+his co-author; the previous draft had conflated the two names.
+
+Notes for the author
+- Food Security asks for e-mail addresses with this list; the addresses above all
+  come from a named source, but confirm (1) before entering it, since he has just
+  changed country.
+- If any of these has a conflict the author knows about, drop that name rather
+  than submit it.
+- Listing the authors of the closest competing paper is normal and usually
+  welcomed by editors; it is not a conflict in itself.

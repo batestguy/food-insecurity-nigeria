@@ -1,0 +1,63 @@
+TO:      nmcmathsprog@gmail.com
+         Professor James I. Ajie, Editor
+         Journal of Mathematical Sciences, National Mathematical Centre, Abuja
+
+SUBJECT: Submission — Journal of Mathematical Sciences, Vol. 8 Issue 1
+
+Dear Professor Ajie,
+
+I am submitting a manuscript for consideration in the Journal of Mathematical
+Sciences, Vol. 8 Issue 1.
+
+Title:     Sharp bounds for the number of areas above a threshold, with a
+           spatial cross-validation protocol: severe household food insecurity
+           in Nigerian local government areas
+
+Author:    Jerry Bannister Zachary
+           Abubakar Tafawa Balewa University
+           jzbannister@atbu.edu.ng
+
+Type:      Full paper (not a technical note)
+
+The manuscript studies what can and cannot be said about the number of areas
+that lie above a policy threshold, given a set of area-level prevalence
+estimates. Its mean is fixed by the marginal probabilities; its variance is not,
+because it depends on pairwise exceedance probabilities that marginal-only
+reporting does not supply. Four propositions give the sharp bounds on that
+variance and on the partially identified count when some areas hold no sampled
+data, and a spatial cross-validation protocol with pass rules fixed in advance
+measures what the intervals are actually worth.
+
+The application is severe household food insecurity in the 774 local government
+areas of Nigeria, estimated from the 2024 Nigeria Demographic and Health Survey
+in a Bayesian hierarchical spatial model. Two results carry the application:
+the fitted expected count above a 50% prevalence threshold is 115 areas with a
+95% interval of 101-130, while the marginals alone leave its standard deviation
+free between 0.156 and 74.11; and 120 areas hold no sampled cluster, so the
+identified count spans 87 to 231, of which 120 of the 144-area width rests on
+assumption rather than data. In spatial cross-validation, coverage is 0.890 at
+the exposure those unsampled areas actually face, against a nominal 0.95, and
+0.775 when a whole region is withheld.
+
+The manuscript follows the journal's instructions: LaTeX, 12 pt, A4, English;
+page 1 carries the title, author, affiliation, email, abstract of 235 words,
+subject classification and keywords; the body runs Introduction, Methods,
+Results, Discussion, Conclusions, Declaration, References in APA 7th; tables
+and figures are numbered and cited in the text.
+
+The work is not under consideration elsewhere, has not been published, and the
+author declares no competing interests and no funding. The analysis uses
+de-identified secondary data released by the DHS Program; the code is available
+under the MIT licence and the derived results under CC BY 4.0 at
+https://github.com/batestguy/food-insecurity-nigeria.
+
+The manuscript is attached as a PDF. I would be glad to supply the LaTeX
+sources, or any further material, on request.
+
+Yours sincerely,
+
+Jerry Bannister Zachary
+Abubakar Tafawa Balewa University
+jzbannister@atbu.edu.ng
+
+Attachment: paper.pdf (28 pages)

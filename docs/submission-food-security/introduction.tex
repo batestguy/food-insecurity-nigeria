@@ -1,0 +1,105 @@
+\section{Introduction}
+
+Severe household food insecurity in Nigeria is commonly summarised at state level, but a state average
+cannot show where risk is concentrated within a state. The design-weighted national estimate from the
+2024 Nigeria Demographic and Health Survey is 29.1\%, with state estimates ranging from 4.6\% in Niger
+to 85.0\% in Yobe. Allocation decisions are taken for local government areas (LGAs), of which Nigeria
+has 774, and they need estimates below state level together with a clear account of how much those
+estimates, and any count built from them, remain uncertain. The relevant target is therefore not only
+the prevalence in each LGA but also the number of LGAs whose prevalence crosses a stated line.
+
+Household severity and area status are separate quantities. The household outcome records whether a
+respondent meets the survey's severe-food-insecurity definition; the LGA threshold classifies an area
+according to its prevalence. A household measure cannot by itself establish whether an LGA crosses that
+line, and an area prevalence is not a count of affected households. Keeping the levels distinct
+prevents a household measure, an area prevalence, and a count of places from being treated as one
+quantity.
+
+Spatial models of household food-insecurity items provide the closest precedent. Chacón-Montalván et
+al. (2025) fit a spatial item-factor model to data from Ipixuna in the Brazilian Amazon and map three
+latent factor scores derived from 18 modified food-insecurity items as a continuous surface. They also
+report pointwise exceedance probabilities, $\Pr\{\theta_k(s)>0\}$, apply a 0.7 probability rule to
+label hotspots, and count the hotspot regions: four in the full data, one in the dry season and four in
+the rainy season. Exceedance probabilities and hotspot counts are therefore already part of spatial
+food-insecurity work, and we do not present them as new. The mapped quantity, however, is a latent
+factor score at a point rather than an area prevalence. Ipixuna is one municipality and the finest
+administrative unit discussed is eight census sectors; the paper reports no estimates for
+administrative areas, its threshold is zero on a latent scale rather than a share of households, and
+its hotspot counts carry no interval. A related article by Moura, Pereira and Silva (2025), on a
+Beta--Beta Prime model for rates and their precision applied to a Brazilian food-insecurity index, is
+closed access and could not be read in full; we make no claim about its contents.
+
+Other spatial methods address different outcomes and prediction tasks. Michal et al. (2024) extend the
+Besag--York--Mollié model with a scale mixture that allows latent variance to vary across areas, and
+report 23 of 160 Rio de Janeiro districts as potential outliers in an analysis of Zika cases. MacBride
+et al. (2025) describe SPAR-Forest, which iteratively refits a random forest with a Bayesian
+conditional autoregressive or spatial autoregressive component, and report better performance than
+those component models and than geographical random forests on Scottish property prices. Both are
+precedents for heavy-tailed area effects and for spatial prediction, and neither changes the estimand
+here, which is the prevalence of severe food insecurity among households in each Nigerian LGA.
+
+Area-level estimation for food insecurity and nutrition is established practice where surveys are
+designed for larger units. Chandra and Verma (2022) estimate food-insecurity prevalence for districts
+of Uttar Pradesh from a survey intended to be reliable at state level; Yilema et al. (2022) combine
+survey and census data to estimate undernutrition among children under five in Ethiopian districts;
+Wulandari, Darmawan and Zamzanah (2025) estimate stunting prevalence at subdistrict level in Indonesia
+with a hierarchical Bayesian model and conditional autoregressive priors; and Santillana et al. (2023)
+estimate a survey proportion for every municipality in Mexico with a Fay--Herriot area-level model. In
+what we could read of this work, none reports an interval for the number of areas above a threshold.
+
+Within Nigeria, published estimates exist at two levels. Cross-sectional surveys report household food
+insecurity for single local government areas, for example Egor in Edo State (Omuemu, Otasowie and
+Onyiriuka, 2012) and Akinyele in Oyo State (Kayode and Alabi, 2025). At a wider scale, Jerumeh (2024)
+maps household food insecurity across the 109 senatorial districts from the 2018/19 Nigeria Living
+Standard Survey, classifies 28 districts as hotspots and 19 as coldspots, and reports spatial dependence
+between neighbouring districts; only its published abstract was available to us. The senatorial district
+is an administrative unit above the local government area. Experience-based food insecurity in Nigeria
+has also been analysed against agricultural productivity (Villacis, Mayorga and Mishra, 2022), and a
+reproducible machine-learning pipeline predicts household-level food insecurity from the 2024 survey
+used here, with validation on cluster-grouped splits (Osung, 2026). Our claim is therefore narrow: we
+found no estimates for the national set of 774 local government areas, and no published interval for
+the count of areas above a threshold.
+
+The uncertainty in that count is not a technical detail. Let $\theta_s$ denote the
+severe-food-insecurity prevalence in LGA $s$, let $c$ be a chosen threshold, and define
+$I_s(c)=\mathbf{1}\{\theta_s>c\}$. The count of areas above the threshold is
+$C(c)=\sum_{s=1}^{n}I_s(c)$ over the $n=774$ areas. If $p_s=\Pr\{I_s(c)=1\}$ and
+$P_{st}=\Pr\{I_s(c)=1,\,I_t(c)=1\}$, then
+\[
+  \operatorname{E}\{C(c)\}=\sum_{s=1}^{n}p_s,\qquad
+  \operatorname{Var}\{C(c)\}
+  =\sum_{s=1}^{n}p_s(1-p_s)
+    +2\sum_{s<t}\left(P_{st}-p_sp_t\right).
+\]
+The mean is fixed by the area-specific probabilities, because expectation is additive. The variance is
+not: it depends on whether exceedances occur together or in different places, which the marginal
+probabilities do not contain. In this application the standard deviation of the count can range from
+0.16 to 74.11 under joint distributions that share the same marginals. That range is not a confidence
+interval around a fitted estimate; it describes how much the count's uncertainty can vary when only the
+marginal probabilities are known. An interval from one fitted spatial dependence structure is a
+different, model-dependent object, and area-level prediction checks do not by themselves validate it. A
+number with no interval, or with an interval that has never been checked, is not usable for targeting.
+
+We use established probability results and spatial models to address these questions in the 2024
+Nigerian application. The paper makes four contributions:
+
+\begin{enumerate}
+  \item sharp bounds on the variance of the number of LGAs above a prevalence threshold when only the
+        marginal exceedance probabilities are specified, together with the joint distributions that
+        attain them;
+  \item a spatial cross-validation protocol with pass rules declared in advance, applied in four
+        designs that separate prediction for one area among sampled neighbours from prediction for a
+        whole region without local observations;
+  \item a partial-identification statement for LGAs with no sampled cluster, separating what the survey
+        identifies from what must remain unknown;
+  \item an application to severe household food insecurity in Nigeria, including the finding that the
+        environmental covariates tested carry no measurable signal at LGA level.
+\end{enumerate}
+
+The contribution is an application and evaluation of existing ideas, not a new estimator.
+
+The remainder of the paper is organised as follows. Materials and Methods define the outcome, the
+household and area model, the count functional, the partial-identification bounds and the validation
+protocol. Results report the descriptive estimates, area summaries, count uncertainty, bounds for
+areas without clusters and validation outcomes. Discussion sets out the interpretation and the limits
+of these results.

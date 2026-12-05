@@ -1,0 +1,71 @@
+Dear Editors,
+
+I am submitting a Research Article for consideration in Food Security.
+
+Title:   Sharp bounds for the number of areas above a threshold, with a spatial
+         cross-validation protocol: severe household food insecurity in
+         Nigerian local government areas
+
+Author:  Jerry Bannister Zachary, Abubakar Tafawa Balewa University, Bauchi,
+         Nigeria (jzbannister@atbu.edu.ng), corresponding and sole author.
+
+WHY THIS JOURNAL
+
+Food insecurity in Nigeria is planned for at state level but allocated at local
+government level, and Food Security has published the small-area work this paper
+builds on - for example the assessment of food insecurity for small geographic
+areas in 10.1007/s12571-024-01494-5. The paper reports an applied result of
+direct use to that readership (774 local government areas, 2024 Nigeria
+Demographic and Health Survey) and a methodological result that is not specific
+to Nigeria: a policy count of areas above a threshold has a variance that
+marginal area-level probabilities cannot supply, and the range that the
+marginals leave open is wide enough to reverse a decision.
+
+WHAT THE PAPER FINDS
+
+At a 50% prevalence threshold the fitted expected count is 115 of 774 local
+government areas, with a 95% interval of 101-130. An independence calculation
+would understate the count's standard deviation by 14%. Given the same 774
+marginal probabilities and nothing else, the count's standard deviation could lie
+anywhere between 0.156 and 74.11, so the reported interval is a property of the
+fitted dependence structure, not of the data's marginals.
+
+Because 120 areas hold no sampled cluster - 11.04% of the population - the
+identified count spans 87 to 231, and 120 of that 144-area width rests on
+assumption. Spatial cross-validation, with pass rules fixed before fitting,
+gives coverage 0.890 at the exposure those unsampled areas face and 0.775 when a
+whole region is withheld: interpolation among sampled neighbours is calibrated,
+regional extrapolation is not.
+
+The paper claims no new estimator. The bounds are classical and are proved in
+the text; the contribution is the application to a national set of local
+government areas, the demonstration of how much a count depends on assumptions
+the marginals cannot test, and a pre-declared validation protocol that reports
+its own failures.
+
+FORMAT
+
+The manuscript follows the journal's instructions: Research Article structure
+with Results and Discussion as separate sections, one-paragraph abstract of 236
+words, five keywords, running title, line numbers throughout, British English,
+APA 7th references with full DOI links, and a Declarations section. The proofs
+of the four propositions are in the Supplementary Information. Author
+biography and photograph are supplied in the submission system, as the journal
+requires.
+
+The work is not published and is not under consideration elsewhere. The author
+declares no competing interests and no funding. The analysis uses de-identified
+secondary data released by the DHS Program; the code is released under the MIT
+licence and the derived results under CC BY 4.0 at
+https://github.com/batestguy/food-insecurity-nigeria.
+
+Suggested reviewers are listed separately, with the reasons.
+
+Yours sincerely,
+
+Jerry Bannister Zachary
+Abubakar Tafawa Balewa University
+jzbannister@atbu.edu.ng
+
+Attachments: manuscript (PDF and LaTeX source), Supplementary Information,
+author biography and photograph.

@@ -1,0 +1,47 @@
+% Supplementary Information for the Food Security submission.
+% It carries the proofs, lemmas and remarks that the 8,000-word body cannot hold,
+% by including the verified theory fragment docs/theory.tex unchanged.
+% Compile from this directory: pdflatex supplementary.tex (twice).
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+% The included fragment is written as subsections of a section; number them S1, S2, ...
+\renewcommand{\thesubsection}{S\arabic{subsection}}
+
+\title{Supplementary Information\\[4pt]
+\large Sharp bounds for the number of areas above a threshold, with a spatial
+cross-validation protocol: severe household food insecurity in Nigerian local
+government areas}
+\author{Jerry Bannister Zachary\\ Abubakar Tafawa Balewa University, Bauchi, Nigeria\\
+\texttt{jzbannister@atbu.edu.ng}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This supplement contains the full statements and proofs of the results summarised in the
+Materials and Methods section, the numerical evaluation of each quantity on the 774 area-level
+exceedance probabilities of the fitted model, and a table recording which ingredients are classical and
+what is done with each. The numbering of propositions, lemmas, equations and tables is internal to this
+document.
+
+\input{../theory.tex}
+
+\end{document}

@@ -1,0 +1,91 @@
+\section{Discussion}
+
+The decision-relevant result is a range for the number of LGAs above the 50\% threshold, not a single
+point estimate. Severe food insecurity showed positive state-level spatial association (Moran's
+$I=0.204$, permutation $p=0.018$), whereas the moderate-or-severe measure did not ($I=-0.012$,
+$p=0.427$); this contrast is consistent with geographic structure concentrated in the severe tail rather
+than shared by the broader outcome, which sits near its ceiling. A count is therefore a distinct
+posterior quantity rather than a list of area estimates, and for agency use we report the identified
+range of 87 to 231 LGAs rather than 115 as a fixed tally. The lower endpoint nevertheless depends on
+model-smoothed prevalences for observed LGAs, so it is not a direct-data count.
+
+Under the fitted joint model the posterior expected count was 114.975 of 774 LGAs, with a 95\% interval
+from 101 to 130 and a posterior standard deviation of 7.383. That interval describes a joint distribution
+of threshold crossings. The marginal exceedance probabilities alone permit $\operatorname{Var}(C)$ from
+0.0244 to 5492.63, equivalent to a standard-deviation range from 0.156 to 74.11, and the fitted variance
+of 54.509 lies only 0.99\% of the way up that range. The marginals fix the expected count but do not say
+whether areas cross the line together. The dependence contribution is not negligible: the independent
+variance term was 40.258 and the pairwise term 14.248, a ratio of 0.354, against 0.187 under an
+exchangeable area effect, which is consistent with roughly half of the pairwise contribution reflecting
+shared coefficient uncertainty and half geographic dependence. An independence calculation would
+therefore understate the count's standard deviation by 14\%. The pairwise estimate itself carries Monte
+Carlo variation, with split-half estimates of 13.37 and 15.12, so the decomposition explains why the
+count varies more than under independence without establishing that the fitted dependence is the only
+plausible joint structure.
+
+The partial-identification result shows why the expected count should not be treated as an observed
+total. The survey includes at least one cluster in 654 LGAs and none in 120. Those unclustered areas are
+15.5\% of all LGAs but contain 11.04\% of the population ($p=0.88963$). The model-based count over the
+observed 654 areas spans 87 to 111, while allowing each unclustered area to contribute zero or one adds
+120 LGAs to the width of the full 144-LGA interval: 120 of that width rests on an assumption about places
+without sampled households. The observed-only share of people living in a crisis LGA was 13.72\%, with an
+identified interval of 10.63\% to 24.90\%. These are different decision quantities, because the count
+gives every LGA equal weight while the share weights areas by residents. The interval is a posterior
+interval for the sample-analogue identified set, conditional on the model for observed LGAs and on the
+population denominators, and its lower endpoint is model-based rather than a direct-data bound.
+
+The validation results determine how far the area estimates can be carried. When one LGA was withheld
+while its neighbours remained in the fit, the design met all three pre-declared criteria at exposure
+0.82, with coverage 0.940. The matched over-exposed design at exposure 1.67 had coverage 0.900 but
+failed the spread criterion. The whole-region holdout failed all three at exposure 5.4, with coverage
+0.775. Agreement with direct estimates also depended on the holdout: the correlation was 0.975 in sample,
+0.768 under the single-area design and 0.195 when a whole region was withheld, where predictions stayed
+near 0.13 to 0.28 across areas with very different observed outcomes. The contrast supports interpolation
+among sampled neighbours, not extrapolation to a region without local observations, and high in-sample
+agreement does not justify treating the fitted surface as portable across regions.
+
+For the 120 unclustered LGAs the exact-exposure design is the more relevant check. At exposure 0.95,
+unadjusted coverage was 0.890 and the standard deviation of standardised errors 1.178, so the design
+failed its coverage and spread criteria; group-level coverage ranged from 0.878 to 0.900, and one group
+of 40 LGAs carried the pass-or-fail verdict. Widening an individual-area interval by $k=1.178$ raised
+pooled coverage to 0.940, with out-of-fold coverages of 0.875, 1.000, 0.925, 0.975 and 0.950. The
+protocol is reusable precisely because it replaces an assumed nominal level with measured performance in
+prediction settings that match intended use, and because the pass rules were fixed before the runs.
+
+The area-covariate analysis separates a lack of measurable signal from a lack of usable geographic data.
+Three of eight candidates could not be interpolated adequately from the 1,380 sample points: nightlights
+at 0.522, travel time at 0.614 and livestock at 0.535. The five that could be carried to the area level
+were largely inert once household composition was accounted for, with 19 of 20 coefficient intervals
+containing zero, and adding them raised regional coverage only from 0.775 to 0.797. These results do not
+show that economic activity, market access or pastoral livelihoods are unrelated to food insecurity.
+Rather, the available measurements of those dimensions could not be recovered at this resolution, while
+the variables that were recoverable added no clear signal. A future analysis would need better geographic
+measurement before a weak area-level association could be read as evidence against these mechanisms.
+
+The literature comparison is narrow by design. Chacón-Montalván et al. (2025) report threshold-exceedance
+probabilities and hotspot counts, so neither quantity is presented here as new; their map is a continuous
+surface in one municipality, with eight census sectors as its finest administrative unit, their
+threshold is zero on a latent scale and their hotspot counts carry no interval. Nigerian estimates already
+exist for single local government areas (Omuemu, Otasowie and Onyiriuka, 2012; Kayode and Alabi, 2025)
+and for the 109 senatorial districts (Jerumeh, 2024); in that work we found no interval for an area
+estimate and no interval for the count. Related estimators for area-level proportions include bivariate
+spatial models (Yu, Xu and Yu, 2025) and direct-assisted unit-level models for rare-event prevalence
+(McGovern, Wilson and Wakefield, 2026), and in what we could read of this work we found no interval for
+the number of areas above a line. What this paper supplies is a set of estimates for the national set of
+774 local government areas with an interval for the count, together with sharp bounds on that count's
+variance, a pre-declared spatial validation protocol and an identification statement for areas without a
+sampled cluster. It is not a new estimator, and the transferable parts are the bounds and the protocol
+rather than the Nigerian map.
+
+Several limits define what the results do not claim. The model provides no validated interval for the
+count of areas above the threshold, and the whole-region holdout does not support regional extrapolation.
+The 120 LGAs without clusters do not have a calibrated map and cannot be scored against a known truth,
+and the area-level calibration tests do not repair these gaps, because they evaluate predictions for
+particular holdout designs rather than the joint count distribution. The lower endpoint of the
+identification interval depends on model-smoothed prevalence in observed areas, so the interval does not
+remove model dependence from the observed part of the count. LGA assignment used geoBoundaries polygons
+rather than the survey's own administrative boundaries, and population denominators are 2020 projections
+based on the 2006 census. The main inferential limitation is the unweighted likelihood: the unweighted
+national prevalence was 27.74\% against a survey-weighted estimate of 29.10\%, a difference of about 1.4
+percentage points, so the LGA surface and its count describe the unweighted sample quantity rather than a
+design-weighted population prevalence.
