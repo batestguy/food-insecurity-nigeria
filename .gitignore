@@ -24,6 +24,7 @@ logs/
 
 # Browser automation artefacts
 .playwright-mcp/
+.playwright-cli/
 
 # Not published: the journal's call-for-papers image, and the AI critique that
 # started this project. Both stay local; AGENTS.md records what they said.
