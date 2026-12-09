@@ -5,8 +5,34 @@ where the work actually stands, what each phase must produce, and what to do whe
 
 Update it whenever a ticket finishes. If a phase changes status, the change goes here first.
 
-Last updated: 2026-12-05, when a second, reformatted version of the manuscript was prepared for
-*Food Security* (Springer) in `docs/submission-food-security/`.
+Last updated: 2026-12-09, when the *Food Security* submission was completed and approved.
+
+---
+
+## 2026-12-09 — submitted to Food Security as FOSE-D-26-01711
+
+The Editorial Office e-mailed on **8 December 2026** that the record begun on 5 December
+(`FOSE-S-26-02372`) was still **incomplete**, with a 14-day window before it would be removed. The
+record was opened from the author's Editorial Manager account and completed field by field.
+
+**Defects found in the saved draft, and fixed:**
+
+| defect | what it would have done | fix |
+|---|---|---|
+| 11 uploaded files (`main.tex`, five section `.tex`, `lineno.sty`, four figure PDFs) had **no item type** | this was the actual reason the Attach Files step never completed; the wizard would not advance | the loose sources were removed: this install offers no “LaTeX supporting file” type for `.tex`, and `results.tex` was missing from the set anyway. The submitted artefacts are `main.pdf` + `supplementary.pdf`; the sources are offered on request in the comments box |
+| the `abstract.txt` item carried the author as **“Jerry Bannister Zachary”** | the wrong name order in the first page of the built PDF, against the ORCID authority | replaced with a corrected `abstract.txt` (the journal rejects a second upload of the same filename, so it was uploaded as `abstract-jzb.txt` and the old item removed) |
+| a **second author “Jerry Bannister”** had been auto-created from the metadata | a phantom co-author on the submission and in the built PDF | removed; one author, Mr Jerry Zachary Bannister (corresponding, first) |
+| abstract metadata field empty | required | filled with the 236-word single paragraph |
+
+**Metadata submitted:** Research article; classifications 60.070 Agricultural Statistics,
+60.100 Assessment of food insecurity, 60.120 The geography of food insecurity; five keywords;
+four suggested reviewers (Wakefield, Chacón-Montalván, Giorgi, Moraga, addresses as verified
+2026-12-05); funding “not applicable / no funding received”; no special issue; manuscript not under
+consideration elsewhere, with the cancelled NMC call disclosed in full in the questionnaire.
+
+**Result:** the PDF was built, the author approved it, and the portal returned
+**“Thank you for approving”**. The record now stands in *Submissions Being Processed* as
+**FOSE-D-26-01711**, initial date submitted **9 December 2026**.
 
 ---
 
