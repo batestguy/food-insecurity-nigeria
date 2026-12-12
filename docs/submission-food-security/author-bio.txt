@@ -1,36 +1,38 @@
 AUTHOR BIOGRAPHY — Food Security requirement (50-150 words)
 
-FINAL, 107 words (measured). No blanks. The post is as the author supplied it on
-2026-12-05; the degrees sentence was removed rather than left blank, since the
-paper does not establish them and none could be asserted. Nothing here is
-asserted that this paper does not evidence.
+FINAL, 111 words (counted from author-bio-plain.txt on 2026-12-05). No blanks.
+The post is as the author supplied it; the degrees sentence was removed rather
+than left blank, since the paper does not establish them and none could be
+asserted. The wheelchair-user sentence was added at the author's direct request
+on 2026-12-05. Nothing here is asserted that this paper does not evidence.
 
 --------------------------------------------------------------------------
 
 Jerry Bannister Zachary is Senior Statistician in Academic Planning and Quality
 Assurance at Abubakar Tafawa Balewa University, Bauchi, Nigeria. His work
-concerns the measurement of food insecurity in Nigeria, in particular
-the estimation of severe household food insecurity for local government areas
-from national survey data, and the statistical methods such a task requires:
-Bayesian hierarchical and small-area models, spatial statistics, and the
-uncertainty that remains where no household was sampled. He maintains the open
-code and derived estimates behind this paper at
-github.com/batestguy/food-insecurity-nigeria, and his interest is in how
-area-level estimates and their stated uncertainty can be used by agencies that
-allocate below state level.
+concerns the measurement of food insecurity in Nigeria, in particular the
+estimation of severe household food insecurity for local government areas from
+national survey data, and the statistical methods such a task requires: Bayesian
+hierarchical and small-area models, spatial statistics, and the uncertainty that
+remains where no household was sampled. He maintains the open code and derived
+estimates behind this paper at github.com/batestguy/food-insecurity-nigeria, and
+his interest is in how area-level estimates and their stated uncertainty can be
+used by agencies that allocate below state level. He is a wheelchair user.
 
 --------------------------------------------------------------------------
 
 Notes
 
-- Word count: 107, inside the 50-150 band.
+- Word count: 111, inside the 50-150 band. `author-bio-plain.txt` is the text
+  as uploaded, with no header or notes.
+- The photograph supplied is `D:\JerryGrants\02_Photos\originals\Photo 1 -
+  passport headshot, white background.png`: colour, head and shoulders, white
+  background, 1123 x 1401 px (300 dpi at 3.7 x 4.7 inches).
 - Degrees were deliberately left out. If the author wants them in, the sentence
   "He holds [degree, institution, year]." fits inside the word limit; add it only
   with the exact wording the certificate uses.
 - Do not add publication counts, awards or memberships unless they are true; a
   biography is a factual statement in a submitted paper.
 - British English, third person, same name form as the title page.
-- The photograph is separate and still needed: colour, head and shoulders, at
-  least 300 dpi at print size, JPEG or TIFF.
 - This file is not part of the manuscript PDF; it goes into the submission
   system alongside it.

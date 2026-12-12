@@ -35,6 +35,7 @@ MathematicsApplied Paper.txt
 data/public/dhs/
 
 # Session and scratch
+.scratch/
 .agent/*-progress.md
 .agent/*-brief.md
 .agent/T5-verification/

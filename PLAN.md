@@ -5,7 +5,159 @@ where the work actually stands, what each phase must produce, and what to do whe
 
 Update it whenever a ticket finishes. If a phase changes status, the change goes here first.
 
-Last updated: 2026-12-09, when the *Food Security* submission was completed and approved.
+Last updated: 2026-12-12. The editorial office sent FOSE-D-26-01711 back again: the LaTeX bundle did not build in technical checking. Flat sources were uploaded in Editorial Manager, the approval PDF built with all four figures, the record was approved, and FOSE-D-26-01711 is back in *Submissions Being Processed* as *New Submission* (initial date 12 Dec 2026).
+
+---
+
+## 2026-12-12 — bundle did not build; flat bundle built and verified
+
+Mail checked via Gmail search for FOSE-D-26-01711 (4 conversations). Newest, 12 Dec 2026 03:18, from Food Security (`em@editorialmanager.com`), signed Raiza Mae Ramirez, JEO Assistant. Only defect listed, verbatim: "The Latex bundle did not build properly during the technical checking process. Kindly reupload the files."
+
+**Cause.** The 10 Dec upload attached the `.tex` files and the four figure PDFs individually, but `results.tex` points to `figures/fig_....pdf`, and the zip carried a `figures/` subfolder. Editorial Manager warns it cannot process a zip containing subfolders, and its build needs all source and figure files at one level with bare figure names. Those two facts together explain the failed build. The journal letter gives no build log, so the cause is strongly supported by EM documentation but not confirmed by a journal log.
+
+**Fix built 2026-12-12** (script `.scratch/build_flat_bundle.py`, scratch): staged folder `.scratch/flat-bundle/` with 13 files at one level — six manuscript `.tex`, `supplementary.tex`, `theory.tex`, `lineno.sty`, and the four figure PDFs. Staged copies rewrite `figures/fig_....pdf` to bare `fig_....pdf` and `\input{../theory.tex}` to `\input{theory.tex}`. Repo originals in `docs/submission-food-security/` are unchanged. Old zip backed up to `.scratch/latex-sources-old.zip`; new flat `docs/submission-food-security/latex-sources.zip` written with no subfolder and no `README.txt`.
+
+**Verified by clean-room compile** in `.scratch/flat-bundle/` only: `pdflatex main.tex` twice, exit 0 both passes; `pdflatex supplementary.tex` twice, exit 0 both passes; no undefined references, no missing figures; `main.pdf` 493,114 bytes, `supplementary.pdf` 283,255 bytes.
+
+**Still to do.** Author logs in to Editorial Manager himself (agent must not see or type credentials). In FOSE-D-26-01711, replace the faulty source items with the flat files or the flat zip, set item types and order (main `.tex` first, style file, then figures), build PDF for approval, view, approve, and confirm the new status. No login was attempted in this session; CDP port 9333 was empty, so no live EM session was available.
+
+---
+
+## 2026-12-12 (later, completed) — flat sources uploaded, PDF built, record approved
+
+The author logged in himself in a dedicated Edge window (agent never saw or typed credentials).
+FOSE-D-26-01711 was found under **Incomplete Submissions (1)** and opened via *Edit Submission*.
+Server copies were downloaded first and the fault was confirmed on the server itself: `results.tex`
+still pointed to `figures/fig_....pdf` and `supplementary.tex` still did `\input{../theory.tex}`.
+
+**Removed in EM:** the 11 Dec Word file (`upload-11af2bd4ca21299c.docx`, typed as abstract),
+the faulty `results.tex`, and the faulty `supplementary.tex` (removal needed the page's own
+jQuery UI dialog — the Proceed button; plain form submits do nothing). **Uploaded from the flat
+staging folder** `.scratch/flat-bundle/`: corrected `results.tex` (Manuscript) with bare figure
+names, corrected `supplementary.tex` (Electronic Supplementary Material) with `\input{theory.tex}`,
+and `abstract.txt` (abstract). Item types were set via the page's jQuery change handler and verified
+in the grid. The flat `latex-sources.zip` was **not** uploaded: the blueimp `#fileInput` would not
+accept the `.zip` in this Edge build even though it accepted nine other files; the loose flat
+sources are the build input, so the zip is a bonus, not a blocker.
+
+**Built and approved 2026-12-12.** The wizard was walked (all steps Completed) and
+*Build PDF for Approval* clicked. The first click returned *“File-related information is missing”* — a
+wizard-side check — but the PDF still built: status moved *Building PDF* → *Needs Approval*.
+*View Submission* downloaded the built PDF (`FOSE-D-26-01711.pdf`, 2,010,280 bytes, 46 pages —
+main + supplement, doubled by EM). The figure pages were inspected as rendered images: Figure 1
+shows the crisis line and both area groups, Figure 2 shows sd from 0.156 to 74.11 with the fitted
+model near the lower end, Figure 3 shows 87–231 against 101–130, and Figure 4 shows the four
+holdout designs against the 0.90–0.98 band. Tables 1 and 2 also rendered correctly. *Approve
+Submission* was clicked and the *“Are you sure…”* dialog confirmed with OK. EM returned: **“Thank
+you for approving the changes to … by the Editorial Office.”** Author Main Menu after approval:
+*Sent Back (0)*, *Incomplete (0)*, *Waiting for Approval (0)*, *Submissions Being Processed (2)*.
+FOSE-D-26-01711 stands there as **New Submission**, initial date submitted **12 Dec 2026**, alongside
+FOSE-D-26-01687 (*Editor Assigned*). Drivers: `.scratch/em12_*.py` (scratch, git-ignored).
+No reply e-mail has been sent.
+
+---
+
+## 2026-12-10 (later, completed) — editable sources attached, record approved and resubmitted
+
+The author logged in himself in a dedicated Edge window (agent never saw or typed credentials;
+the automated-Chrome windows rendered dark/uneditable on this machine and were abandoned —
+EM's own screenshots render bright, a local GPU/display fault in those windows, not the site).
+FOSE-D-26-01711 was found under **Submissions Sent Back to Author (1)** — *Waiting for Author's
+Approval* reads (0) because the office sent it back rather than parking it in Waiting — opened via
+*Edit Submission* (`submit_revision.asp?msid={634EED74-…}`), Article Type left as selected, then
+*Attach Files*. EM's upload widget is the dynamic (blueimp AJAX) `#fileInput` (`upload_file`),
+not the static `#fileInput2`/`btnSubmit` form; `set_input_files` alone does not populate
+`#fileInput.files` in this Edge build — the trigger that works is set files + jQuery `change`,
+then poll `currentlyUploading`/`numFilesToUpload` and the grid rows (filename+size+date) until settle.
+Driver: `.scratch/em_upload2.py` (scratch, git-ignored).
+
+**Attached and verified in the grid (10 Dec 2026), per-row item types set and re-read:**
+`main.tex`, `introduction.tex`, `methods.tex`, `results.tex`, `discussion.tex`, `declarations.tex`
+→ Manuscript; `lineno.sty` → LaTeX Supporting File(s); the four `fig_*.pdf` → colour figure;
+`supplementary.tex` + `theory.tex` → Electronic Supplementary Material; `abstract.txt` → abstract.
+Pre-existing items kept: `main.pdf`, `supplementary.pdf`, passport photo, `author-bio-plain.txt`,
+`abstract-jzb.txt`. The bio re-upload was correctly blocked as a duplicate filename (the editable
+bio was already attached). `latex-sources.zip` as Compressed File was unpacked by EM, which then
+warned *“Unsupported LaTeX Submission Format — cannot process a zipfile containing one or more
+subfolders”* (ours has `figures/`) and left a stray `README.txt` row typed “Choose” — harmless to
+the build; the individual editable files above are what the letter asked for. On the final re-check
+that stray row was already gone (19 rows, zero “Choose”, zero warnings).
+
+**Walked and approved 2026-12-10 on the author's explicit instruction** ("Please check if everything
+is fine then do all, I approve"). Attach Files → General Information (classifications
+60.070/60.100/60.120) → Review Preferences (Wakefield, Chacón-Montalván, Giorgi, Moraga) →
+Additional Information (NMC disclosure, no special issue, Research Square consent) → Comments →
+Manuscript Data (title, abstract, five keywords, one author **Jerry Zachary Bannister**, funding
+not available) → *Build PDF for Approval*. EM built the PDF (status *Building PDF* → *Needs Approval*),
+required *View Submission* before approval (the built PDF downloaded), then the warning *"Are you
+sure you want to approve this submission?"* was confirmed. EM returned: **“Thank you for approving
+the changes to … by the Editorial Office.”** Author Main Menu after approval: *Submissions Sent Back
+to Author (0)*, *Waiting for Author's Approval (0)*, *Submissions Being Processed (2)* — the record is
+back with the editorial office. Drivers: `.scratch/em_checkapprove.py`, `em_advance3.py`, `em_walk.py`,
+`em_viewapprove.py`, `em_finalok.py`, `em_status.py` (scratch, git-ignored). No reply e-mail has been
+sent; one may optionally be sent to the editorial office confirming resubmission with sources.
+
+---
+
+## 2026-12-10 — Editorial Office sent FOSE-D-26-01711 back: editable sources required
+
+E-mail from Raiza Mae Ramirez, JEO Assistant, *Food Security*
+(`em@editorialmanager.com`), **10 December 2026, 04:38**, subject
+“FOSE-D-26-01711 - The Editorial Office has to send back your manuscript”.
+It is the only defect listed in the letter. Verbatim:
+
+> • Kindly use an editable source file for your manuscript files (Abstract,
+> Manuscript, Author's bio, etc) for us to be able to proceed with your
+> submission. If you used LaTeX please be sure to send all LaTeX support
+> files (e.g., .cls; .sty; .bst; .bib; etc.) along with the main LaTeX
+> file(s) and figure file(s).
+
+The letter directs the author (username `batestguy`,
+<https://www.editorialmanager.com/fose/>) to **Submissions Waiting for
+Author's Approval** → *Edit Submission* → make the changes → *Approve
+Submission*. No deadline is stated in the letter. This explains the 9 Dec
+outcome: PDFs plus a note offering sources “on request” is not what the
+office asked for.
+
+**Defect in the old package.** The previous `latex-sources.zip` was never
+uploaded (the 9 Dec entry below records the loose sources being removed),
+and it would not have compiled on the journal's side anyway:
+`supplementary.tex` does `\input{../theory.tex}`, and `theory.tex` was
+not in the zip.
+
+**Rebuilt 2026-12-10** (`docs/submission-food-security/latex-sources.zip`,
+145,322 bytes, 17 entries): `main.tex`, `introduction.tex`, `methods.tex`,
+`results.tex`, `discussion.tex`, `declarations.tex`, `lineno.sty`,
+`abstract.txt`, `author-bio-plain.txt` (the 111-word bio as uploaded,
+wheelchair-user sentence included), the four figure PDFs under
+`figures/`, `supplementary.tex` with its input rewritten to
+`\input{theory.tex}`, `theory.tex` beside it (staged copy only —
+`docs/theory.tex` in the repo is untouched), and a `README.txt` with the
+build order. No `.cls`/`.bst`/`.bib` exists to send: the manuscript uses
+the base `article` class and an embedded bibliography in `main.tex`.
+
+**Verified by clean-room compile** in an isolated folder containing only
+the staged package (`.scratch/latex-package/build-test/`):
+`pdflatex main.tex` ×2 and `pdflatex supplementary.tex` ×2, both exit 0,
+zero undefined-reference/rerun warnings, zero overfull boxes; rebuilt
+PDFs are the same byte size as the submitted ones (493,138 and 283,255
+bytes; hashes differ only by PDF metadata/timestamps). Builder:
+`.scratch/build_sources.py` (git-ignored scratch, not part of the repo).
+
+**Still for the author — not done here.** Log in to Editorial Manager,
+open FOSE-D-26-01711 under *Submissions Waiting for Author's Approval*,
+*Edit Submission*, and replace/add the editable items (`.tex` sources and
+figures, supplement + `theory.tex`, editable abstract and bio texts;
+keep the PDFs as the viewable files), then *Approve Submission*. If this
+install rejects `.tex` item types as Snapp did on 2026-12-05, upload
+`latex-sources.zip` as the supporting file and/or send it to the
+editorial office — the letter's wording is the authority, so try the
+editable items first. Do not reintroduce the phantom second author or
+the wrong name order fixed on 9 Dec. No login was attempted, nothing was
+uploaded, and no reply e-mail has been sent.
+
+Also unrelated and still outstanding: the DHS project-description
+amendment (see Resume section below).
 
 ---
 
