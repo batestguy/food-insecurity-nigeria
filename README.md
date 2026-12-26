@@ -7,8 +7,8 @@ from 39,877 households in the 2024 Nigeria Demographic and Health Survey with a 
 774 LGAs it was more than half of households, and close to half of those LGAs sit in states whose average looks better. Choosing
 states by their average would miss them. The repository also shows how sure we can be of that count, and where we cannot be.
 
-📄 **Current manuscript (December 2026):** [`docs/resubmission-food-security/main.pdf`](docs/resubmission-food-security/main.pdf) · **Earlier version:** [`paper.pdf`](paper.pdf) · 🎬 **Two-minute walkthrough (earlier version):**
-[`ConferenceMaths-walkthrough-olufunmi.mp4`](https://cdn.jsdelivr.net/gh/batestguy/food-insecurity-nigeria@main/ConferenceMaths-walkthrough-olufunmi.mp4)
+📄 **Current manuscript (December 2026):** [`docs/resubmission-food-security/main.pdf`](docs/resubmission-food-security/main.pdf) · **Earlier version:** [`paper.pdf`](paper.pdf) · 🎬 **Two-minute video summary:**
+[`walkthrough-2026-12.mp4`](https://cdn.jsdelivr.net/gh/batestguy/food-insecurity-nigeria@main/walkthrough-2026-12.mp4) ([transcript](CREDITS-walkthrough.md#transcript))
 
 <p align="center">
   <a href="docs/resubmission-food-security/main.pdf"><img src="docs/figures/paper_page1.png" width="460" alt="First page of the current manuscript, Severe food insecurity in Nigeria's 774 local government areas: what state averages hide, by Jerry Zachary Bannister, with its abstract and keywords"></a>

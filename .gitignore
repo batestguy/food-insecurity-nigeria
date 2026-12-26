@@ -55,9 +55,10 @@ renv/library/
 *.rds
 
 # Working media and screenshots: local demonstrations, not part of the paper.
-# The walkthrough's soundtrack is a commercial recording, so the file must never
-# be pushed; the silent master is regenerable from build_walk.py.
+# Videos with a commercial soundtrack must never be pushed.
 *.mp4
+# The December 2026 walkthrough has no borrowed music and is meant to be published.
+!walkthrough-2026-12.mp4
 *.aac
 *.mp3
 draft_inspect.png

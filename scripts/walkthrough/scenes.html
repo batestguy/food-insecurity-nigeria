@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Walkthrough scenes</title>
+<!-- Drawn by render.py: window.DATA is injected, then seek(t) sets the picture for time t (seconds). -->
+<style>
+:root{--ink:#14202B;--mute:#51606D;--line:#D5DBE0;--hot:#D95F0E;--hotink:#A94300;--cool:#2171B5;--band:#10243E;--paper:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Segoe UI",sans-serif}
+.num,h1,h2{font-family:Bahnschrift,"Segoe UI",sans-serif;letter-spacing:-.01em}
+.scene{position:absolute;left:0;top:0;width:1920px;height:930px;padding:76px 110px;opacity:0;visibility:hidden}
+h2{font-size:58px;font-weight:600;line-height:1.12;max-width:1720px}
+.sub{font-size:32px;color:var(--mute);margin-top:12px}
+#cap{position:absolute;left:0;bottom:0;width:1920px;height:150px;background:var(--band);color:#fff;font-size:44px;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 90px;line-height:1.2}
+#bar{position:absolute;left:0;bottom:150px;height:6px;background:var(--hot)}
+.big{font-size:150px;font-weight:600;line-height:1;color:var(--hotink)}
+.lab{font-size:34px;line-height:1.3;margin-top:8px}
+.src{position:absolute;left:110px;bottom:26px;font-size:24px;color:var(--mute)}
+.abs{position:absolute}
+svg text{font-family:"Segoe UI",sans-serif;fill:var(--ink)}
+</style>
+</head>
+<body>
+<div id="stage"></div><div id="bar"></div><div id="cap"></div>
+<script>
+const D=window.DATA,F=D.facts,S=Object.fromEntries(D.scenes.map(s=>[s.name,s]));
+const $=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const stage=document.getElementById('stage'),pct=x=>Math.round(100*x)+'%';
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const cap=(n,i)=>S[n].caps[i][0];            // time at which caption i of scene n starts
+const anims=[];                              // each: {t,d,f(progress)}
+const add=(t,d,f)=>anims.push({t,d,f,last:null});
+const show=(el,t,dy=18,d=.55)=>add(t,d,p=>{el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`});
+const scene=(n,h)=>{const e=$(`<section class="scene">${h}</section>`);stage.append(e);e.dataset.n=n;return e};
+const q=(e,s)=>e.querySelector(s),qa=(e,s)=>[...e.querySelectorAll(s)];
+
+/* 1 title */
+{const e=scene('title',`<div class="abs" style="left:0;top:0;width:1920px;height:930px;background:var(--band)"></div>
+<div class="abs" style="left:110px;top:190px;color:#fff;width:1060px"><h1 style="font-size:98px;font-weight:600;line-height:1.05">Severe food insecurity<br>in Nigeria</h1>
+<p class="t2" style="font-size:52px;margin-top:34px;color:#FED98E">What do state averages hide?</p>
+<p class="t3" style="font-size:32px;margin-top:90px;color:#C9D5E1;line-height:1.5">Jerry Zachary Bannister<br>Abubakar Tafawa Balewa University, Bauchi</p></div>
+<svg class="abs" style="left:1130px;top:130px" width="760" height="660" viewBox="0 0 1000 830">${D.map.lga.map(a=>`<path d="${a.d}" fill="${a.fill}" stroke="none"/>`).join('')}</svg>`);
+show(q(e,'.t2'),cap('title',1));}
+
+/* 2 three in ten */
+{const house=(i)=>`<g transform="translate(${i*168},0)"><path class="h${i}" d="M8 74 L74 14 L140 74 V150 H8 Z" fill="#C3CCD4"/></g>`;
+const e=scene('three',`<h2>Nearly three in ten households were severely food insecure</h2><p class="sub">Nigeria, 2023–24</p>
+<svg class="abs" style="left:110px;top:270px" width="1700" height="170" viewBox="0 0 1680 160">${[...Array(10).keys()].map(house).join('')}</svg>
+<div class="abs a" style="left:110px;top:510px"><div class="num big">29.1%</div><div class="lab">of households, nearly 3 in every 10</div></div>
+<div class="abs b" style="left:900px;top:510px;width:900px"><div class="lab" style="font-weight:600;font-size:40px">They answered yes to all eight questions</div>
+<div class="lab c" style="margin-top:22px">from <b>worrying about food</b></div><div class="lab d">to <b>a whole day without eating</b></div></div>`);
+[0,1,2].forEach(i=>add(cap('three',1)+1+i*.35,.4,p=>q(e,'.h'+i).setAttribute('fill',mix('#C3CCD4','#D95F0E',p))));
+show(q(e,'.a'),cap('three',1)+2.2);show(q(e,'.b'),cap('three',2));show(q(e,'.c'),cap('three',3));show(q(e,'.d'),cap('three',4));}
+
+/* 3 wealth */
+{const n=['Poorest fifth','Second fifth','Middle fifth','Fourth fifth','Richest fifth'];
+const e=scene('wealth',`<h2>The poorer the household, the higher the risk</h2><p class="sub">Households severely food insecure, by wealth</p>
+<div class="abs" style="left:110px;top:270px">${F.wealth.map((v,i)=>`<div style="display:flex;align-items:center;height:112px"><div style="width:290px;font-size:38px">${n[i]}</div><div class="b" style="height:72px;background:${i==0||i==4?'var(--hot)':'#F2B07F'}"></div><div class="num v" style="font-size:50px;font-weight:600;margin-left:22px">${(100*v).toFixed(1)}%</div></div>`).join('')}</div>`);
+const T=[cap('wealth',1),cap('wealth',1)+.9,cap('wealth',1)+1.3,cap('wealth',1)+1.7,cap('wealth',2)];
+F.wealth.forEach((v,i)=>{add(T[i],.8,p=>{qa(e,'.b')[i].style.width=v*2350*p+'px'});show(qa(e,'.v')[i],T[i]+.3,0)});}
+
+/* 4-5 map: one drawing shared by two scenes */
+const mapSvg=(cls)=>`<svg class="abs ${cls}" style="left:60px;top:170px" width="900" height="747" viewBox="0 0 1000 830">
+<g class="st">${D.map.state.map(a=>`<path d="${a.d}" fill="${a.fill}"/>`).join('')}</g>
+<g class="lg">${D.map.lga.map(a=>`<path class="${a.north?'n':'s'}" d="${a.d}" fill="${a.fill}" stroke="#8A8A8A" stroke-width=".35"/>`).join('')}</g>
+<g fill="none" stroke="#222" stroke-width="1.3">${D.map.state.map(a=>`<path d="${a.d}"/>`).join('')}</g></svg>`;
+const legend=`<div class="abs lg2" style="left:1040px;top:700px"><div style="font-size:28px;margin-bottom:10px">Households severely food insecure</div><div style="display:flex">${D.map.pal.map((c,i)=>`<div style="width:150px"><div style="height:30px;background:${c};border:1px solid #777"></div><div style="font-size:25px;margin-top:6px">${['under 10%','10–20%','20–35%','35–50%','over 50%'][i]}</div></div>`).join('')}</div></div>`;
+{const e=scene('map',`<h2>A state average is one number for a large place</h2>${mapSvg('m')}
+<div class="abs a" style="left:1040px;top:270px;width:760px"><div class="num big" style="color:var(--ink)">37</div><div class="lab">averages: 36 states and Abuja</div></div>
+<div class="abs b" style="left:1040px;top:270px;width:780px"><div class="num big">774</div><div class="lab">local government areas, estimated from the answers of <b>39,877 households</b> with a statistical model</div></div>${legend}`);
+q(e,'.lg').style.opacity=0;const t=cap('map',2);
+add(t,1.4,p=>{q(e,'.lg').style.opacity=p});add(t-.2,.4,p=>{q(e,'.a').style.opacity=1-p});show(q(e,'.b'),t+.1);}
+{const e=scene('count',`<h2>In about 115 areas, more than half of households are affected</h2>${mapSvg('m')}
+<div class="abs a" style="left:1040px;top:225px;width:800px"><div class="num big">115</div><div class="lab">badly affected areas <span class="r" style="color:var(--mute)">(likely range 101 to 130)</span></div></div>
+<div class="abs b" style="left:1040px;top:460px;width:380px"><div class="num big" style="font-size:92px">28 million</div></div><div class="abs b2 lab" style="left:1040px;top:552px;width:500px">people live there</div>
+<div class="abs c" style="left:1500px;top:460px;width:380px"><div class="num big" style="font-size:92px">93%</div><div class="lab" style="margin-top:0">are in the North East and North West</div></div>${legend}`);
+q(e,'.b .num').style.whiteSpace='nowrap';q(e,'.st').remove();show(q(e,'.a'),cap('count',0)+.3);show(q(e,'.r'),cap('count',1),0);show(q(e,'.b'),cap('count',2));show(q(e,'.b2'),cap('count',2));show(q(e,'.c'),cap('count',3));
+const s=qa(e,'.s');add(cap('count',4),.8,p=>s.forEach(x=>x.style.opacity=1-.8*p));}
+
+/* 6 states */
+{const R=D.states,W=970,x=v=>300+v*W,H=64,y=i=>40+i*H;
+const e=scene('states',`<h2>Choosing states by their average misses many areas</h2>
+<svg class="abs" style="left:110px;top:165px" width="1330" height="760" viewBox="0 0 1330 760">
+<line x1="${x(.5)}" x2="${x(.5)}" y1="8" y2="${y(R.length-1)+30}" stroke="#444" stroke-width="2.5" stroke-dasharray="9 8"/>
+${R.map((r,i)=>`<g class="row" data-n="${r.name}"><rect class="hl" x="0" y="${y(i)-30}" width="1320" height="60" fill="#FFF1E6" opacity="0"/><text x="280" y="${y(i)+12}" text-anchor="end" font-size="34">${r.name}</text><line x1="${x(0)}" x2="${x(1)}" y1="${y(i)}" y2="${y(i)}" stroke="#D5DBE0"/>
+${r.lga.map(v=>`<circle class="${v>.5?'o':'u'}" cx="${x(v)}" cy="${y(i)}" r="8" fill="${v>.5?'#D95F0E':'#8FB8D8'}"/>`).join('')}<rect class="avg" x="${x(r.avg)-11}" y="${y(i)-11}" width="22" height="22" fill="#111" transform="rotate(45 ${x(r.avg)} ${y(i)})"/></g>`).join('')}
+${[0,.25,.5,.75,1].map(v=>`<text x="${x(v)}" y="${y(R.length-1)+72}" text-anchor="middle" font-size="28">${100*v}%</text>`).join('')}
+<text x="${x(.5)}" y="${y(R.length-1)+110}" text-anchor="middle" font-size="28">Households severely food insecure</text></svg>
+<div class="abs k" style="left:1480px;top:180px;font-size:27px;line-height:1.7;width:400px"><span style="display:inline-block;width:18px;height:18px;background:#111;transform:rotate(45deg);margin:0 14px 0 4px"></span>state average<br><span class="ld"><span style="display:inline-block;width:20px;height:20px;border-radius:9px;background:#8FB8D8;margin-right:15px"></span>local area, half or less<br><span style="display:inline-block;width:20px;height:20px;border-radius:9px;background:#D95F0E;margin-right:15px"></span>local area, over half</span></div>
+<div class="abs a" style="left:1480px;top:400px;width:400px"><div class="num big">52</div><div class="lab">badly affected areas missed</div></div><div class="abs b" style="left:1480px;top:680px;width:420px"><div class="num" style="font-size:64px;font-weight:600;color:var(--hotink);white-space:nowrap">12 million</div><div class="lab" style="margin-top:0">people live in them</div></div>`);
+const g=qa(e,'.row'),five=g.slice(0,5),rest=g.slice(5),dots=qa(e,'circle');dots.forEach(d=>d.style.opacity=0);q(e,'.ld').style.opacity=0;
+add(cap('states',1),.7,p=>rest.forEach(r=>r.style.opacity=1-.65*p));
+add(cap('states',2),.8,p=>{dots.forEach(d=>d.style.opacity=p);q(e,'.ld').style.opacity=p;rest.forEach(r=>r.style.opacity=.35+.65*p)});
+show(q(e,'.a'),cap('states',2)+.5);show(q(e,'.b'),cap('states',3));
+const b=g.find(r=>r.dataset.n=='Bauchi');add(cap('states',4),.6,p=>{g.forEach(r=>{r.style.opacity=r===b?1:1-.72*p});q(b,'.hl').setAttribute('opacity',p)});
+const bi=g.indexOf(b),v=F.bauchi,ns='http://www.w3.org/2000/svg',mk=(px,py,s,a)=>{const t=document.createElementNS(ns,'text');t.setAttribute('x',px);t.setAttribute('y',py);t.setAttribute('font-size',34);t.setAttribute('font-weight',700);t.setAttribute('text-anchor',a);t.setAttribute('style','paint-order:stroke;stroke:#fff;stroke-width:8px');t.textContent=s;q(e,'svg').append(t);return t};
+const t1=mk(x(v[0]),y(bi)-24,'average '+pct(v[0]),'middle'),t2=mk(x(v[1])-18,y(bi)+12,pct(v[1]),'end'),t3=mk(x(v[2])+18,y(bi)+12,pct(v[2]),'start');
+add(cap('states',5),.4,p=>t1.style.opacity=p);add(cap('states',6),.4,p=>{t2.style.opacity=p;t3.style.opacity=p});}
+
+/* 7 gaps */
+{const X=v=>60+(v-85)*4.3,row=(y,a,b,c,l,k)=>`<g class="${k}"><text x="60" y="${y-18}" font-size="31">${l}</text><rect class="r" x="${X(a)}" y="${y}" width="${X(b)-X(a)}" height="58" fill="${c}"/><text x="${X(b)+16}" y="${y+43}" font-size="42" font-weight="700">${a} to ${b}</text></g>`;
+const e=scene('gaps',`<h2>120 areas were never surveyed</h2><svg class="abs" style="left:60px;top:170px" width="900" height="747" viewBox="0 0 1000 830">
+${D.map.lga.map(a=>`<path d="${a.d}" fill="#E9EDF0" stroke="#A9B3BB" stroke-width=".4"/>`).join('')}<g class="u">${D.map.lga.filter(a=>a.un).map(a=>`<path d="${a.d}" fill="#10243E"/>`).join('')}</g>
+<g fill="none" stroke="#5b6670" stroke-width="1">${D.map.state.map(a=>`<path d="${a.d}"/>`).join('')}</g></svg>
+<div class="abs k" style="left:1040px;top:215px;font-size:32px"><span style="display:inline-block;width:30px;height:30px;background:#10243E;margin-right:16px;vertical-align:-5px"></span>nobody interviewed here</div>
+<svg class="abs" style="left:980px;top:330px" width="940" height="440" viewBox="0 0 940 440"><text class="hd" x="60" y="34" font-size="36" font-weight="700">How many areas are badly affected?</text>
+${row(130,101,130,'#2171B5','If the model fills the gaps','m')}${row(300,87,231,'#9AA5AE','If nothing is assumed','w')}</svg>`);
+show(q(e,'.u'),cap('gaps',1),0,.8);show(q(e,'.k'),cap('gaps',1)+.3);show(q(e,'.hd'),cap('gaps',2),0);show(q(e,'.m'),cap('gaps',2)+.1,0);
+const w=q(e,'.w'),r=q(w,'.r'),full=X(231)-X(87);add(cap('gaps',2)+.6,.4,p=>{w.style.opacity=p});add(cap('gaps',3),1.1,p=>r.setAttribute('width',Math.max(1,full*p)));const lt=w.querySelectorAll('text')[1];add(cap('gaps',3)+1,.4,p=>lt.style.opacity=p);}
+
+/* 8 test */
+{const e=scene('test',`<h2>A model cannot stand in for a survey</h2><p class="sub">A test: hide every answer from the North East, then ask the model to predict it</p>
+<svg class="abs" style="left:1090px;top:215px" width="780" height="647" viewBox="0 0 1000 830">${D.map.lga.map(a=>`<path class="${a.ne?'x':''}" d="${a.d}" fill="${a.fill}" stroke="#8A8A8A" stroke-width=".35"/>`).join('')}
+<g class="q">${D.map.lga.filter(a=>a.ne).map(a=>`<path d="${a.d}" fill="#E9EDF0" stroke="#E9EDF0" stroke-width="1"/>`).join('')}<text x="775" y="270" text-anchor="middle" font-size="46" font-weight="700">hidden</text></g></svg>
+<div class="abs" style="left:110px;top:300px">${[['Model, without local answers',F.ne[0],'#8FB8D8','m'],['What households had reported',F.ne[1],'var(--hot)','h']].map(r=>`<div class="${r[3]}" style="margin-bottom:56px"><div style="font-size:38px;margin-bottom:14px">${r[0]}</div><div style="display:flex;align-items:center"><div class="b" style="height:120px;background:${r[2]}"></div><div class="num v" style="font-size:96px;font-weight:600;margin-left:28px">${pct(r[1])}</div></div></div>`).join('')}</div>`);
+add(cap('test',1)+.4,.9,p=>q(e,'.q').style.opacity=p);
+[['.m',2,F.ne[0]],['.h',3,F.ne[1]]].forEach(([k,i,v])=>{const t=cap('test',i),g=q(e,k);show(g,t,0,.3);add(t,1,p=>{q(g,'.b').style.width=v*1350*p+'px'});show(q(g,'.v'),t+.5,0)});}
+
+/* 9 message */
+{const e=scene('message',`<h2 style="font-size:64px">What this means</h2><div class="abs" style="left:110px;top:240px">${['Look below the state average','Check the estimates locally','Survey the places that were missed'].map(t=>`<div class="i num" style="font-size:74px;font-weight:600;padding:42px 0;border-bottom:2px solid var(--line);width:1700px">${t}</div>`).join('')}</div>`);
+qa(e,'.i').forEach((x,i)=>show(x,cap('message',i+1)));}
+
+/* 10 end */
+{const e=scene('end',`<div style="display:flex;gap:90px"><img src="${D.page}" style="height:780px;border:1px solid #9aa5ae" alt=""><div style="width:1050px;padding-top:20px"><h2 style="font-size:52px">Severe food insecurity in Nigeria’s 774 local government areas: what state averages hide</h2>
+<p style="font-size:34px;margin-top:36px;font-weight:600;color:var(--cool)">github.com/batestguy/food-insecurity-nigeria</p>
+<p class="s" style="font-size:34px;margin-top:36px;line-height:1.4">Submitted to a journal in December 2026.<br><b>Not yet accepted or published.</b></p>
+<p style="font-size:25px;color:var(--mute);margin-top:56px;line-height:1.55">“Badly affected” means more than half of households are severely food insecure. This is the study’s own line, not an official one. Population figures are 2020 projections.<br>Data: Nigeria Demographic and Health Survey 2024. Boundaries: geoBoundaries (CC BY 4.0).<br>${D.sound}</p></div></div>`);
+show(q(e,'.s'),cap('end',1),0);}
+
+function mix(a,b,p){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=h(a),B=h(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*p))})`}
+const secs=qa(document,'.scene'),capEl=document.getElementById('cap'),bar=document.getElementById('bar');
+/* Several animations may drive one element, so later ones apply only once they have begun. */
+anims.forEach(a=>{a.f(0)});const order=[...anims].sort((a,b)=>a.t-b.t);
+window.seek=t=>{const sig=[];
+ for(const e of secs){const s=S[e.dataset.n],o=(t>=s.start&&t<s.end)?Math.min(1,s===D.scenes[0]?1:(t-s.start)/.35):0;e.style.opacity=o;e.style.visibility=o>0?'visible':'hidden';sig.push(+o.toFixed(3))}
+ for(const a of order){const p=ease((t-a.t)/a.d);if(p!==a.last){if(t>=a.t||a.last!==null)a.f(p);a.last=p}sig.push(+p.toFixed(4))}
+ let c='';for(const s of D.scenes)for(const k of s.caps)if(t>=k[0]-.05&&t<s.end)c=k[1];
+ if(capEl.textContent!==c)capEl.textContent=c;
+ const b=Math.round(1920*Math.min(1,t/D.total)/12)*12;bar.style.width=b+'px';sig.push(b,c);return sig.join('|')};
+</script>
+</body>
+</html>
