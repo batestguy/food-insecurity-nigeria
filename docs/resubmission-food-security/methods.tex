@@ -1,0 +1,106 @@
+\section{Materials and Methods}
+
+\subsection{Survey data}
+
+We used the 2024 Nigeria DHS, a national household survey with interviews from December 2023 to May 2024. The
+survey selected small geographic clusters within the urban and rural parts of each of the 36 states and the
+Federal Capital Territory (FCT), and then households within clusters. We analysed all 39,877 households with
+food security information, from 1,380 clusters. No household was dropped for missing data. Each cluster was
+placed in an LGA using its published coordinates and public boundary maps (geoBoundaries). Where the map and
+the survey disagreed about the state (15 clusters, 1.1\%), we followed the survey. Sampled clusters fell in
+654 LGAs. The other 120 LGAs, which hold 11.0\% of the population, had none, and we call them
+\emph{unsurveyed}. Population figures are 2020 projections from the 2006 census.
+
+\subsection{Measuring severe food insecurity}
+
+The survey includes the eight questions of the Food Insecurity Experience Scale. They ask whether, because of
+a lack of money or other resources, household members worried about food, could not eat healthy food, ate only
+a few kinds of food, skipped a meal, ate less than they expected to, ran out of food, were hungry but did not
+eat, or went a whole day without eating. The survey office converts the answers into a probability that the household is
+severely food insecure, and we counted a household as severely food insecure when that probability was at
+least one half. In these data this is exactly the group that answered yes to \emph{all eight} questions,
+including going a whole day without eating. It is therefore a strict definition.
+
+Two points matter for comparison. First, averaging the survey office's probabilities, instead of counting
+households, gives a national figure of 31.3\%, slightly above our 29.1\%. Second, the severity levels used to
+monitor the Sustainable Development Goals lie well below those meant by reports of acute food insecurity
+(Cafiero et al., 2024), so our figures should not be read as famine or emergency classifications.
+
+\subsection{Who is severely food insecure}
+
+We calculated the share of households that were severely food insecure by geopolitical zone, residence, wealth
+and household characteristics, using the survey weights and allowing for the clustered and stratified design.
+Wealth is the DHS wealth index, which is built from assets and housing and not from income. We divided
+households into five equal groups from poorest to richest.
+
+\subsection{Estimating food insecurity in each LGA}
+
+Most LGAs had too few interviews for a reliable estimate from their own data alone: 266 of the 654 surveyed LGAs contained a single
+cluster, typically of about 30 households. We therefore used a Bayesian hierarchical model, which combines three sources
+of information: the answers of households in the LGA itself, the characteristics of those households, and the
+levels found in neighbouring LGAs. Where an LGA has many interviews its own data dominate; where it has few,
+the estimate leans more on the other two sources.
+
+For household $h$ in LGA $s$ and cluster $g$, the model describes the probability $\pi_h$ of being severely
+food insecure as
+\[
+  \operatorname{logit}(\pi_h) = \beta_0 + \mathbf{x}_h^{\mathsf{T}}\boldsymbol{\beta} + u_s + b_g .
+\]
+Here $\mathbf{x}_h$ contains household wealth, size, urban or rural residence, the sex, age and education of
+the household head, and whether the household has improved water and improved, unshared sanitation. The term
+$u_s$ captures what is particular to an LGA and allows LGAs that share a border to resemble one another
+(Riebler et al., 2016), and $b_g$ captures similarity among households in one cluster. The estimate reported
+for an LGA is the probability of severe food insecurity for a household with that LGA's average
+characteristics. For unsurveyed LGAs we used the average characteristics of the state. We fitted the model
+with integrated nested Laplace approximations (Rue et al., 2009) and drew 20,000 joint simulations of
+all 774 LGAs, which carry the uncertainty through every result below. Ranges are 95\% posterior intervals
+unless stated otherwise. The model does not use the survey weights, so its results describe the sampled
+households; the weighted and unweighted national figures are 29.1\% and 27.7\%.
+
+We also tested whether local environmental conditions (population density, aridity, vegetation, elevation and
+malaria) improved the estimates. They did not, and they are not in the model. Details of the
+model, its assumptions and this test are in the Supplementary Information.
+
+\subsection{Counting high-burden areas}
+
+We call an LGA \emph{high-burden} when more than half of its households are severely food insecure. The line
+at one half is ours and is not an official threshold, so we repeated the count at 40\% and 60\%. In each
+simulation we counted the LGAs above the line; the spread of the counts gives the interval. Counting inside
+each simulation matters because neighbouring LGAs tend to rise and fall together. A list of separate
+probabilities for each LGA fixes the expected number of high-burden areas but says almost nothing about the
+uncertainty of that number. The Supplementary Information proves the exact limits.
+
+For unsurveyed LGAs we report two answers. The first uses the model's predictions. The second assumes
+nothing: each unsurveyed LGA may or may not be high-burden, so the possible total runs from the count among
+surveyed LGAs alone to that count plus 120.
+
+\subsection{What a state-level rule would miss}
+
+To show the practical consequence of relying on state averages, we examined a simple rule: support every LGA
+in states where the survey's own estimate is at least half, and none elsewhere. We then calculated
+the share of high-burden LGAs that the rule leaves out (undercoverage) and the share of the selected LGAs
+that are not high-burden (leakage), again in every simulation. This rule is an illustration. It does not
+describe the practice of any agency.
+
+\subsection{Testing the estimates}
+
+Checking a model against data it has already seen flatters it, particularly when nearby places are alike
+(Yoo \& Koo, 2025). We therefore hid data from the model, predicted the hidden areas, and compared the
+predictions with what households there had reported. Four tests hid different amounts of nearby information:
+\begin{enumerate}
+  \item each of the six geopolitical zones in turn;
+  \item 200 scattered LGAs, with their neighbours kept;
+  \item the 200 LGAs of a second draw, grouped so that more of their neighbours were also hidden;
+  \item the same 200 LGAs, regrouped to match the situation of the 120 unsurveyed LGAs.
+\end{enumerate}
+A good 95\% interval should contain the reported value about 95\% of the time, once the sampling error of the
+reported value is allowed for. We set three pass marks before the first test and never changed them: coverage
+between 90\% and 98\%, an average standardised error between $-0.15$ and $0.15$, and a spread of those errors
+between 0.85 and 1.15. The third and fourth tests were added after the results of the first two were known;
+each was specified before it was run. In all tests the average household characteristics of the hidden areas
+were treated as known, which makes the tests somewhat easier than a real prediction.
+
+\subsection{Software and reproducibility}
+
+The analysis used R 4.5.2 and INLA 25.10.19. The code and the estimates for every LGA are public
+(see Data availability), and each number in this article can be traced to the script that produced it.

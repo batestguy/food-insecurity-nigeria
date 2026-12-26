@@ -1,0 +1,22 @@
+Severe food insecurity in Nigeria's 774 local government areas: what state averages hide
+
+Jerry Zachary Bannister
+Abubakar Tafawa Balewa University, Bauchi, Nigeria
+jzbannister@atbu.edu.ng
+
+Nearly three in ten Nigerian households (29.1%) were severely food insecure in 2023-24: for want of money
+or other resources, they had experienced everything from worry about food to going a whole day without eating.
+State figures hide how hardship varies within states. We combined
+the answers of 39,877 households in the 2024 Nigeria Demographic and Health Survey with information from
+neighbouring places to estimate severe food insecurity in all 774 local government areas (LGAs). Severe food
+insecurity followed poverty and region. It affected 46% of the poorest fifth of households but 11% of the
+richest, and 52% of households in the North East but 16% in North Central. In about 115 LGAs (95% interval
+101-130), home to some 28 million people, more than half of households were severely food insecure; 93% of
+these LGAs were in the North East and North West. Yet 45% of them lay in states where the average was below half.
+A programme choosing states by their average would miss about 52 such LGAs and 12 million people. The survey
+reached no household in 120 LGAs; if nothing is assumed about these, the number of badly affected LGAs could be
+anywhere from 87 to 231. Tests showed that the estimates are dependable near surveyed places, but that they
+greatly understate need when a whole region goes unsurveyed. Support should be targeted below state level and
+checked locally, and future surveys should reach the missing areas.
+
+Keywords: food insecurity; Nigeria; poverty; geographic targeting; Food Insecurity Experience Scale; small-area estimation

@@ -1,0 +1,186 @@
+% Supplementary Information. Compile from this folder: pdflatex twice.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\renewcommand{\thesubsection}{S\arabic{subsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\title{Supplementary Information\\[4pt]
+\large Severe food insecurity in Nigeria's 774 local government areas: what state averages hide}
+\author{Jerry Zachary Bannister\\ Abubakar Tafawa Balewa University, Bauchi, Nigeria\\
+\texttt{jzbannister@atbu.edu.ng}}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent This supplement gives the technical detail behind the article: the model (S1), household
+coefficients (S2), environmental measures (S3), further results on the count (S4), further detail on the
+tests (S5), and proofs of what can and cannot be said about the number of areas above a threshold (S6
+onwards). References are to the list in the article.
+
+\subsection{Model specification}
+
+For household $h$ in LGA $s(h)$ and cluster $g(h)$, $Y_h\mid\pi_h\sim\operatorname{Bernoulli}(\pi_h)$ with
+\[
+  \operatorname{logit}(\pi_h)=\beta_0+\mathbf{x}_h^{\mathsf{T}}\boldsymbol{\beta}+u_{s(h)}+b_{g(h)} .
+\]
+The covariates are the standardised wealth index, household size, urban residence, male head, the head's age
+centred at 40 and its square, secondary and higher education of the head, improved drinking water, and
+improved, unshared sanitation. A household with no toilet is coded as having unimproved sanitation and not as
+missing; treating those blanks as missing would have removed the poorest part of the sample.
+
+The LGA effect follows the BYM2 form of Riebler et al. (2016),
+\[
+  u_s=\sigma_u\left(\sqrt{\phi}\,u^{(S)}_s+\sqrt{1-\phi}\,u^{(I)}_s\right),
+\]
+where $u^{(S)}$ is a scaled, spatially structured component with a sum-to-zero constraint and $u^{(I)}_s$ is
+independent standard normal. Two LGAs are neighbours when their boundaries touch; the graph has 774 nodes,
+2,230 edges and one connected component. The cluster effect is $b_g\sim N(0,\sigma_b^2)$, independently. Priors are
+penalised-complexity priors with $\Pr(\sigma_u>1)=0.01$ and $\Pr(\phi<0.5)=0.5$, the same prior for
+$\sigma_b$ as for $\sigma_u$, and flat priors for the coefficients. Posterior means were 0.904 for the LGA precision, 4.784
+for the cluster precision and 0.971 for $\phi$ (95\% interval 0.90--1.00), so most variation between LGAs is
+spatially structured. The WAIC was 37,942.17.
+
+The LGA prevalence is the model probability at the LGA's mean covariate profile, averaged over the
+distribution of the cluster effect. In posterior draw $m$,
+\[
+  \theta_s^{(m)}=\int\operatorname{logit}^{-1}\!\left(\beta_0^{(m)}+\bar{\mathbf{x}}_s^{\mathsf{T}}
+  \boldsymbol{\beta}^{(m)}+u_s^{(m)}+b\right)dF_b^{(m)}(b),
+\]
+computed by Gauss--Hermite quadrature. For the 120 unsurveyed LGAs $\bar{\mathbf{x}}_s$ is the profile of the
+state. All results on LGAs use the same 20,000 joint draws.
+
+\subsection{Household coefficients}
+
+\begin{table}[htbp]
+\centering
+\caption{Odds ratios for severe food insecurity from the primary model. Each holds the other
+characteristics and the LGA and cluster effects constant. The model is unweighted. Source:
+\texttt{scripts/household\_coefficients.R}.}
+\label{tab:coef}
+\small
+\begin{tabular}{lrr}
+\toprule
+Characteristic & Odds ratio & 95\% interval \\
+\midrule
+Wealth index (per standard deviation) & 0.38 & 0.36--0.41 \\
+Household size (per member) & 1.02 & 1.01--1.03 \\
+Urban (reference: rural) & 1.58 & 1.42--1.75 \\
+Male head (reference: female) & 0.90 & 0.84--0.97 \\
+Age of head (per year from 40) & 1.0009 & 0.9983--1.0036 \\
+Age of head, squared & 0.9999 & 0.9998--1.0000 \\
+Head has secondary education (reference: primary or none) & 1.09 & 1.01--1.16 \\
+Head has higher education (reference: primary or none) & 0.92 & 0.84--1.01 \\
+Improved drinking water & 1.08 & 1.02--1.16 \\
+Improved, unshared sanitation & 0.91 & 0.85--0.97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Environmental measures}
+
+Eight area measures were considered. Seven were available only at the 1,380 sampled clusters and were
+interpolated to LGAs from the three nearest clusters. A measure was kept only if its cross-validated
+interpolation correlation was at least 0.85 and its correlation with a measure already kept was at most 0.8. Aridity (0.999),
+elevation (0.977), malaria incidence (0.923) and vegetation (0.920) were kept, with population density,
+which was computed directly. Precipitation (0.999) was dropped because it duplicated aridity, and travel
+time (0.614), cattle density (0.535) and night-time lights (0.522) because they could not be recovered at this
+scale. When the five measures were added and the whole-zone test repeated, 19 of 20 coefficient intervals
+included zero and coverage rose only from 0.775 to 0.797. The primary model therefore contains none of them. This
+shows that these coarse measures added no detectable signal. It does not show that climate, markets or
+livestock are unrelated to food insecurity.
+
+\subsection{Further results on the count}
+
+\begin{table}[htbp]
+\centering
+\caption{Number of LGAs above three thresholds, and the parts of its variance at 50\%.}
+\small
+\begin{tabular}{lrr}
+\toprule
+Threshold & Expected number & 95\% interval \\
+\midrule
+40\% of households & 196.3 & 180--213 \\
+50\% of households & 115.0 & 101--130 \\
+60\% of households & 61.3 & 51--73 \\
+\midrule
+Posterior standard deviation at 50\% & \multicolumn{2}{r}{7.383} \\
+Variance if LGAs were independent & \multicolumn{2}{r}{40.258} \\
+Added by LGAs varying together & \multicolumn{2}{r}{14.248} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Treating LGAs as independent would understate the standard deviation of the count by 14\%. The part added by
+LGAs varying together carries simulation error: the two halves of the draws gave 13.37 and 15.12.
+Among surveyed LGAs alone the expected count is 99.1 (87--111). The share of people in surveyed LGAs who live
+in a high-burden LGA is 13.7\%; with nothing assumed about unsurveyed LGAs the national share lies between
+10.6\% and 24.9\%. If the unsurveyed LGAs were assumed to be at least as badly affected as the surveyed ones,
+the range would narrow to 13.7--23.2\%, but the data cannot test that assumption.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_estimates.pdf}
+\caption{Estimates for all 774 LGAs, from lowest to highest, with 95\% posterior intervals. Unsurveyed LGAs (without a
+sampled cluster) are drawn separately.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_feasible.pdf}
+\caption{Range of variances of the count that are compatible with the 774 separate probabilities, with the
+fitted model marked. The axis is logarithmic.}
+\end{figure}
+
+\subsection{Further detail on the tests}
+
+For a hidden LGA, let $\widehat\theta^{M}_s$ and $V^{M}_s$ be the prediction and its posterior variance, and
+$\widehat\theta^{D}_s$ and $V^{D}_s$ the unweighted proportion among its interviewed households and that
+proportion's sampling variance, estimated by linearisation with the cluster as sampling unit and, for LGAs
+with a single cluster, by an imputed design effect. The standardised error is
+$z_s=(\widehat\theta^{M}_s-\widehat\theta^{D}_s)/(V^{M}_s+V^{D}_s)^{1/2}$ and coverage is the share of LGAs
+with $|z_s|\le1.96$. ``Hidden neighbours per LGA'' in the article is the average number of a hidden LGA's
+neighbours that the model did not see, either because they were hidden or because they were never surveyed.
+
+The whole-zone test used the 654 surveyed LGAs in six fits, one per zone. The other tests used 200 LGAs in
+five groups of 40. In the test that mimics unsurveyed LGAs, coverage was 0.890. Leaving out one group at a time gave
+0.878 to 0.900, so a single group decides whether the pooled result passes. Estimating the widening factor (1.178)
+without one group and applying it to that group gave coverages of 0.875, 1.000, 0.925, 0.975 and 0.950.
+The correlation between predicted and reported values was 0.975 with all data, 0.768 for scattered hidden LGAs
+and 0.195 for hidden zones.
+
+\begin{table}[htbp]
+\centering
+\caption{Whole-zone test by zone: average severe food insecurity across surveyed LGAs, as predicted without
+any data from the zone and as reported by its households. Source:
+\texttt{scripts/food\_security\_targeting.R}.}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Zone hidden & LGAs & Predicted, \% & Reported, \% & Coverage, \% \\
+\midrule
+North East & 98 & 24.7 & 54.8 & 57.1 \\
+North West & 154 & 21.2 & 41.6 & 63.0 \\
+North Central & 108 & 28.0 & 16.9 & 80.6 \\
+South East & 83 & 13.0 & 19.3 & 81.9 \\
+South West & 112 & 16.7 & 18.5 & 93.8 \\
+South South & 99 & 14.5 & 17.6 & 94.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{theory.tex}
+
+\end{document}

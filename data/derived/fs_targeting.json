@@ -1,0 +1,68 @@
+{
+  "generated_by": "scripts/food_security_targeting.R",
+  "rule": "states with weighted direct prevalence >= 0.5",
+  "states_selected": ["NG-GO", "NG-KN", "NG-TA", "NG-YO", "NG-ZA"],
+  "lgas_selected": 102,
+  "count_all": [114.975, 101, 130],
+  "crisis_in_selected": [63.16605, 55, 71],
+  "crisis_missed": [51.80895, 40, 64],
+  "undercoverage": [0.449648, 0.383929, 0.508929],
+  "leakage": [0.380725, 0.303922, 0.460784],
+  "crisis_missed_sampled_only": [42.9547, 33, 53],
+  "states_below_half_expecting_at_least_one": 11,
+  "states_below_half_pr_any_over_90": ["NG-AD", "NG-BA", "NG-BO", "NG-EN", "NG-JI", "NG-KD", "NG-KE", "NG-KT", "NG-SO"],
+  "named_missed_P95": 2,
+  "named_missed_P80": 6,
+  "named_missed_P50": 30,
+  "people_millions": [28.316277, 24.551268, 32.170802],
+  "people_missed_millions": [12.481338, 9.544759, 15.532362],
+  "pop_total_millions": 204.90922,
+  "unsurveyed_expected": 15.84795,
+  "n_unsurveyed_north": 46,
+  "people_share": [0.138189, 0.119815, 0.157],
+  "people_missed_share": [0.439839, 0.37154, 0.504545],
+  "whole_zone_holdout": {
+    "North Central": {
+      "n": 108,
+      "mean_z": 0.717082,
+      "coverage": 0.805556,
+      "mean_predicted": 0.27955,
+      "mean_observed": 0.16927
+    },
+    "North East": {
+      "n": 98,
+      "mean_z": -1.942457,
+      "coverage": 0.571429,
+      "mean_predicted": 0.246878,
+      "mean_observed": 0.547931
+    },
+    "North West": {
+      "n": 154,
+      "mean_z": -1.469537,
+      "coverage": 0.62987,
+      "mean_predicted": 0.212232,
+      "mean_observed": 0.416023
+    },
+    "South East": {
+      "n": 83,
+      "mean_z": -0.579712,
+      "coverage": 0.819277,
+      "mean_predicted": 0.12956,
+      "mean_observed": 0.193034
+    },
+    "South South": {
+      "n": 99,
+      "mean_z": -0.262906,
+      "coverage": 0.949495,
+      "mean_predicted": 0.14516,
+      "mean_observed": 0.175832
+    },
+    "South West": {
+      "n": 112,
+      "mean_z": -0.127397,
+      "coverage": 0.9375,
+      "mean_predicted": 0.166983,
+      "mean_observed": 0.185392
+    }
+  }
+}

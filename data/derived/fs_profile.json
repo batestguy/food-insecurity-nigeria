@@ -1,0 +1,277 @@
+{
+  "generated_by": "scripts/food_security_profile.R",
+  "threshold": 0.5,
+  "states_at_or_above_half": ["NG-GO", "NG-KN", "NG-TA", "NG-YO", "NG-ZA"],
+  "states_below_half": 32,
+  "count_in_states_below_half": {
+    "mean": 51.80895,
+    "ci": [40, 64],
+    "share_of_total": 0.449648
+  },
+  "states_below_half_with_an_lga_P95": "NG-BA",
+  "n_lga_P95_in_states_below_half": 2,
+  "count_north_east_west": {
+    "mean": 106.949,
+    "ci": [94, 120],
+    "share_of_total": 0.930469,
+    "share_ci": [0.885965, 0.971429]
+  },
+  "lgas_P95": [
+    {
+      "lga_name": "Yorro",
+      "state_iso": "NG-TA",
+      "posterior_mean": 0.660708,
+      "ci_low": 0.493464,
+      "ci_high": 0.804166,
+      "P_exceed_050": 0.9701
+    },
+    {
+      "lga_name": "Ardo-Kola",
+      "state_iso": "NG-TA",
+      "posterior_mean": 0.667132,
+      "ci_low": 0.504856,
+      "ci_high": 0.804693,
+      "P_exceed_050": 0.9787
+    },
+    {
+      "lga_name": "Lau",
+      "state_iso": "NG-TA",
+      "posterior_mean": 0.764304,
+      "ci_low": 0.623245,
+      "ci_high": 0.874003,
+      "P_exceed_050": 0.9997
+    },
+    {
+      "lga_name": "Nguru",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.784249,
+      "ci_low": 0.662458,
+      "ci_high": 0.877735,
+      "P_exceed_050": 1
+    },
+    {
+      "lga_name": "Alkaleri",
+      "state_iso": "NG-BA",
+      "posterior_mean": 0.756835,
+      "ci_low": 0.644169,
+      "ci_high": 0.847366,
+      "P_exceed_050": 1
+    },
+    {
+      "lga_name": "Ussa",
+      "state_iso": "NG-TA",
+      "posterior_mean": 0.790096,
+      "ci_low": 0.572744,
+      "ci_high": 0.928261,
+      "P_exceed_050": 0.99295
+    },
+    {
+      "lga_name": "Fune",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.918121,
+      "ci_low": 0.840951,
+      "ci_high": 0.965695,
+      "P_exceed_050": 1
+    },
+    {
+      "lga_name": "Potiskum",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.915795,
+      "ci_low": 0.83608,
+      "ci_high": 0.964698,
+      "P_exceed_050": 1
+    },
+    {
+      "lga_name": "Gulani",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.811646,
+      "ci_low": 0.684142,
+      "ci_high": 0.904116,
+      "P_exceed_050": 1
+    },
+    {
+      "lga_name": "Zing",
+      "state_iso": "NG-TA",
+      "posterior_mean": 0.799553,
+      "ci_low": 0.592459,
+      "ci_high": 0.929983,
+      "P_exceed_050": 0.99685
+    },
+    {
+      "lga_name": "Karim Lamido",
+      "state_iso": "NG-TA",
+      "posterior_mean": 0.673122,
+      "ci_low": 0.538998,
+      "ci_high": 0.78769,
+      "P_exceed_050": 0.99365
+    },
+    {
+      "lga_name": "Bungudu",
+      "state_iso": "NG-ZA",
+      "posterior_mean": 0.668663,
+      "ci_low": 0.532884,
+      "ci_high": 0.785923,
+      "P_exceed_050": 0.9917
+    },
+    {
+      "lga_name": "Yunusari",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.754886,
+      "ci_low": 0.600806,
+      "ci_high": 0.872623,
+      "P_exceed_050": 0.99895
+    },
+    {
+      "lga_name": "Bali",
+      "state_iso": "NG-TA",
+      "posterior_mean": 0.631048,
+      "ci_low": 0.50878,
+      "ci_high": 0.738722,
+      "P_exceed_050": 0.98205
+    },
+    {
+      "lga_name": "Nangere",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.798972,
+      "ci_low": 0.66721,
+      "ci_high": 0.8961,
+      "P_exceed_050": 0.99995
+    },
+    {
+      "lga_name": "Geidam",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.834488,
+      "ci_low": 0.710717,
+      "ci_high": 0.919994,
+      "P_exceed_050": 0.99995
+    },
+    {
+      "lga_name": "Tarmuwa",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.886822,
+      "ci_low": 0.751048,
+      "ci_high": 0.963198,
+      "P_exceed_050": 0.99995
+    },
+    {
+      "lga_name": "Kaura Namoda",
+      "state_iso": "NG-ZA",
+      "posterior_mean": 0.653472,
+      "ci_low": 0.527102,
+      "ci_high": 0.766192,
+      "P_exceed_050": 0.98995
+    },
+    {
+      "lga_name": "Bade",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.888559,
+      "ci_low": 0.799167,
+      "ci_high": 0.947452,
+      "P_exceed_050": 1
+    },
+    {
+      "lga_name": "Bursari",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.888781,
+      "ci_low": 0.796377,
+      "ci_high": 0.948633,
+      "P_exceed_050": 1
+    },
+    {
+      "lga_name": "Albasu",
+      "state_iso": "NG-KN",
+      "posterior_mean": 0.799803,
+      "ci_low": 0.61389,
+      "ci_high": 0.920376,
+      "P_exceed_050": 0.99785
+    },
+    {
+      "lga_name": "Dass",
+      "state_iso": "NG-BA",
+      "posterior_mean": 0.717834,
+      "ci_low": 0.472339,
+      "ci_high": 0.893684,
+      "P_exceed_050": 0.9602
+    },
+    {
+      "lga_name": "Fika",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.87814,
+      "ci_low": 0.780067,
+      "ci_high": 0.942934,
+      "P_exceed_050": 1
+    },
+    {
+      "lga_name": "Garko",
+      "state_iso": "NG-KN",
+      "posterior_mean": 0.678259,
+      "ci_low": 0.479003,
+      "ci_high": 0.839026,
+      "P_exceed_050": 0.96285
+    },
+    {
+      "lga_name": "Gwarzo",
+      "state_iso": "NG-KN",
+      "posterior_mean": 0.645356,
+      "ci_low": 0.477083,
+      "ci_high": 0.790437,
+      "P_exceed_050": 0.95595
+    },
+    {
+      "lga_name": "Karasuwa",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.869549,
+      "ci_low": 0.730796,
+      "ci_high": 0.953838,
+      "P_exceed_050": 0.9998
+    },
+    {
+      "lga_name": "Jakusko",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.79778,
+      "ci_low": 0.668954,
+      "ci_high": 0.894281,
+      "P_exceed_050": 0.99995
+    },
+    {
+      "lga_name": "Yusufari",
+      "state_iso": "NG-YO",
+      "posterior_mean": 0.84385,
+      "ci_low": 0.687834,
+      "ci_high": 0.940321,
+      "P_exceed_050": 0.99975
+    },
+    {
+      "lga_name": "Shomgom",
+      "state_iso": "NG-GO",
+      "posterior_mean": 0.771786,
+      "ci_low": 0.591682,
+      "ci_high": 0.899843,
+      "P_exceed_050": 0.9977
+    },
+    {
+      "lga_name": "Billiri",
+      "state_iso": "NG-GO",
+      "posterior_mean": 0.668714,
+      "ci_low": 0.4997,
+      "ci_high": 0.810323,
+      "P_exceed_050": 0.97475
+    },
+    {
+      "lga_name": "Yamaltu/Deba",
+      "state_iso": "NG-GO",
+      "posterior_mean": 0.617708,
+      "ci_low": 0.495864,
+      "ci_high": 0.729243,
+      "P_exceed_050": 0.9707
+    },
+    {
+      "lga_name": "Sumaila",
+      "state_iso": "NG-KN",
+      "posterior_mean": 0.673254,
+      "ci_low": 0.469095,
+      "ci_high": 0.836734,
+      "P_exceed_050": 0.95415
+    }
+  ]
+}

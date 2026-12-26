@@ -7,7 +7,7 @@ The question is not "what is the national rate" but **how many LGAs are above a 
 can we be of that count** — a question that needs the *joint* posterior, and that a method reporting only
 per-area estimates cannot answer.
 
-📄 **Manuscript:** [`paper.pdf`](paper.pdf) · 🎬 **Two-minute walkthrough:**
+📄 **Current manuscript (December 2026):** [`docs/resubmission-food-security/main.pdf`](docs/resubmission-food-security/main.pdf) · **Earlier version:** [`paper.pdf`](paper.pdf) · 🎬 **Two-minute walkthrough:**
 [`ConferenceMaths-walkthrough-olufunmi.mp4`](https://cdn.jsdelivr.net/gh/batestguy/food-insecurity-nigeria@main/ConferenceMaths-walkthrough-olufunmi.mp4)
 
 <p align="center">
