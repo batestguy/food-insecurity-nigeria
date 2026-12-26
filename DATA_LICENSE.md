@@ -3,8 +3,8 @@
 The code in this repository is under the MIT licence — see `LICENSE`.
 
 Everything **other than code** that was produced by this project — the area-level result tables
-(`data/derived/lga_estimates.csv`, `data/derived/count_functional.json`, `data/derived/lga_fit_summary.json`,
-`data/derived/fi_state_direct.csv`), the documentation, and the write-ups in `.agent/` — is licensed under
+(every file tracked under `data/derived/`, including `lga_estimates.csv`, `count_functional.json`, `fs_profile*.csv`,
+`fs_targeting.json` and `household_coefficients.csv`), the documentation, and the write-ups in `.agent/` — is licensed under
 **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 
 You are free to share and adapt this material for any purpose, including commercially, provided you give
@@ -32,7 +32,7 @@ independently of this licence.
 
 If you use the results, please cite this repository and the survey:
 
-> Bannister, J. (2026). *Food insecurity in Nigeria: small-area estimation at LGA level* [Data and code].
+> Bannister, J. Z. (2026). *Food insecurity in Nigeria: small-area estimation at LGA level* [Data and code].
 > https://github.com/batestguy/food-insecurity-nigeria
 
 > National Population Commission (NPC) [Nigeria] and ICF. 2024. *Nigeria Demographic and Health Survey

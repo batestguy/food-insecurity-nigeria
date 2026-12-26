@@ -1,13 +1,12 @@
 # Severe food insecurity in Nigeria's 774 local government areas: what state averages hide
 
-Manuscript submitted to *Food Security* (Springer), December 2026. The earlier version is in
+Manuscript submitted to *Food Security* (Springer) on 26 December 2026. Not yet accepted or published. The earlier version is in
 `docs/submission-food-security/`. All files sit in one folder because the journal's system cannot build from subfolders.
 
 | Purpose | Files |
 |---|---|
 | Manuscript | `main.pdf`; `main.tex`, `introduction.tex`, `methods.tex`, `results.tex`, `discussion.tex`, `declarations.tex`, `lineno.sty`, `fig_map.pdf`, `fig_states.pdf`, `fig_count.pdf` |
 | Supplementary Information | `supplementary.pdf`; `supplementary.tex`, `theory.tex`, `fig_estimates.pdf`, `fig_feasible.pdf` |
-| All sources, flat | `latex-sources.zip` |
 
 ## Reproduce (repository root)
 

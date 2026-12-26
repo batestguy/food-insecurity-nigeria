@@ -5,7 +5,50 @@ where the work actually stands, what each phase must produce, and what to do whe
 
 Update it whenever a ticket finishes. If a phase changes status, the change goes here first.
 
-Last updated: 2026-12-12. The editorial office sent FOSE-D-26-01711 back again: the LaTeX bundle did not build in technical checking. Flat sources were uploaded in Editorial Manager, the approval PDF built with all four figures, the record was approved, and FOSE-D-26-01711 is back in *Submissions Being Processed* as *New Submission* (initial date 12 Dec 2026).
+Last updated: 2026-12-26. The rewritten paper is with *Food Security* as **FOSE-D-26-01822**, status *New Submission*.
+
+---
+
+## 2026-12-26 — paper rewritten and submitted to Food Security as FOSE-D-26-01822
+
+**State: with the journal, status *New Submission*. Nothing to do on the paper until the editors write.** It replaces
+FOSE-D-26-01711, which is closed. The decision letter is confidential, so its content, the response letter and the cover letter
+stay local (`.scratch/private-notes-2026-12-26.md`, and the files listed in `.git/info/exclude`). Do not copy them into a tracked file.
+
+**Paper:** `docs/resubmission-food-security/`, "Severe food insecurity in Nigeria's 774 local government areas: what state
+averages hide". 17 pp, about 4,500 body words, 34 references (15 from *Food Security*), three new figures, 9-page supplement.
+The model and data are unchanged; the questions, results reported, literature and language are new.
+
+| New result | Value | Artefact (`data/derived/`) |
+|---|---|---|
+| Poorest / richest fifth of households | 46.4% / 10.5% | `fs_profile_households.csv` |
+| High-burden LGAs in the North East and North West | 107 of 115 (94-120), 93% | `fs_profile.json` |
+| High-burden LGAs missed by choosing the 5 states at or above half | 52 (40-64), 45% | `fs_targeting.json` |
+| People living in the missed LGAs (2020 projections) | 12.5 million (9.5-15.5) | `fs_targeting.json` |
+| North East hidden from the model: predicted / reported | 24.7% / 54.8% | `fs_targeting.json` |
+
+**Checks:** `household_coefficients.R` refit reproduces WAIC 37,942.17; `check_resubmission_numbers.py` 61 strings, 0 missing;
+clean build exit 0; the journal's own PDF (29 pp) read before approval. Code and results pushed as `5045340`.
+
+**Errors of the first version, corrected in the new one**
+1. "All four designs were fixed before the runs" was false. The pass bands were; T16 and T17 were designed after T12 and T13
+   had reported, each before it was run.
+2. `docs/theory.tex` says the identified sets are nested (they shift, with equal width) and miscomputes one line of the converse
+   remark. That file is unchanged; the corrected copy is `docs/resubmission-food-security/theory.tex`.
+3. The author's name was in the wrong order. It is **Jerry Zachary Bannister**.
+4. Three reference years.
+
+**Not verified:** the journal's guideline page returned HTTP 503 all day, so the format rests on notes taken 2026-12-05. For the
+references added in this version the abstract was read, not the full text.
+
+**Editorial Manager, learned the hard way:** the upload field takes one file at a time; a first file can lose its item type, so
+re-read the grid; `.tex` files typed as Electronic Supplementary Material are not built, so attach `supplementary.pdf` too; do not
+attach `main.pdf` beside `main.tex`, or the paper prints twice; the author logs in himself.
+
+**Open**
+- **DHS project description** still covers only disability and poverty. The amendment is outstanding. Text is ready in `.scratch/dhs-amendment.txt`; the author must log in.
+- AI-use statement: none, by the author's decision (2026-12-05, repeated 2026-12-26).
+- Send a PDF to references@dhsprogram.com when the paper is published.
 
 ---
 

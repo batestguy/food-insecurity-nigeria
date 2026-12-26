@@ -19,12 +19,12 @@ SHA-256 verified against the original manifest after copying.
   repository, a site, a package, a container image, or an appendix.
 - No attempt at re-identification; the cluster coordinates are displaced by design.
 - **A PDF of every publication must be sent to references@dhsprogram.com.**
-- Use is scoped to the registered project. A new paper's outcome must sit inside that description,
-  or the registration must be amended first. Disability prevalence is inside it; a food-insecurity
-  paper would need checking before it starts.
+- Use is scoped to the registered project. A paper's outcome must sit inside that description, or the
+  registration must be amended. **The food-insecurity outcome is not in it yet (checked against the notes on
+  2026-12-26); the amendment is outstanding.**
 
-`ge/` is empty: the cluster coordinates (`NGGE8AFL.ZIP`) have not been downloaded. Without them no
-spatial model below state level is possible.
+`ge/` holds the cluster coordinates (`NGGE8AFL`) and the geospatial covariates (`NGGC8AFL`), downloaded and verified on
+2026-11-22: 1,380 geocoded clusters match 1,380 microdata clusters. The same terms apply.
 
 ## 2. `public/` — open inputs
 
@@ -37,6 +37,20 @@ spatial model below state level is possible.
 - `moran_global.csv` — global Moran's I for eight disability measures at state level.
 - `lisa_disability3_18plus.csv`, `neighbours.csv` (172 directed links, 86 pairs, one component).
 - `summary.json`, `README.md` — the full record of that analysis.
+
+### Food-insecurity results (the paper)
+
+| File | Contents | Script |
+|---|---|---|
+| `lga_estimates.csv` | estimate, interval and exceedance probabilities for each of the 774 LGAs | `lga_model.R` |
+| `count_functional.json` | the number of LGAs above 40%, 50% and 60%, and its variance | `lga_model.R` |
+| `identif_bounds.json`, `identif_bounds_lga.csv` | what is known with nothing assumed about the 120 unsurveyed LGAs | `identif_bounds.R` |
+| `calibration_*.json`, `calibration_*.csv` | the four tests on hidden data | `calibration_*.R` |
+| `fs_profile_households.csv`, `fs_profile_zone.csv`, `fs_profile_state.csv`, `fs_profile.json` | results by household group, zone and state | `food_security_profile.R` |
+| `fs_targeting.json` | what a state-average rule reaches and misses; whole-zone test by zone | `food_security_targeting.R` |
+| `household_coefficients.csv` | odds ratios for household characteristics | `household_coefficients.R` |
+
+All are aggregates. The household-level tables and the posterior draws in the same folder are git-ignored and must stay so.
 
 ## The CPI panel
 

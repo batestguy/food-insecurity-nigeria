@@ -1,11 +1,14 @@
 # Food Security (Springer) submission version
 
+> **Superseded on 26 December 2026.** The current paper is in `docs/resubmission-food-security/`. This folder is the first
+> version, kept as it was sent; the text below describes it as of 12 December 2026. Known errors are listed in the current README.
+
 This directory is a **second, reformatted version** of the manuscript in
 `docs/manuscript/`, prepared for *Food Security* (Springer, ISSN 1876-4517). The
 NMC Abuja version is untouched: `docs/manuscript/` and `paper.pdf` at the repo
 root are still exactly what was emailed on 2026-11-24.
 
-**This is now the live version.** The Journal of Mathematical Sciences (NMC
+**This replaced the NMC version.** The Journal of Mathematical Sciences (NMC
 Abuja) call for papers was cancelled, which is why the 2026-11-24 submission drew
 no reply; the NMC route is closed and no withdrawal is needed. The NMC files are
 kept only as the record of what was emailed.

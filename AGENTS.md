@@ -1,85 +1,59 @@
-# ConferenceMaths — submission to the Journal of Mathematical Sciences (NMC Abuja)
+# Food insecurity in Nigeria: small-area estimation for 774 LGAs
 
-**State file: `PLAN.md`.** Read it first — phases, status, checkpoints and the defect register live
-there. This file holds the rules, verified facts and traps; `PLAN.md` holds where the work stands.
+**State file: `PLAN.md`.** Read it first: phases, status and the defect register live there. This file holds the rules,
+verified facts and traps. `CLAUDE.md` only points here; do not add rules to it.
 
-One manuscript, not a codebase. Target: **Journal of Mathematical Sciences**, National Mathematical
-Centre Abuja, Vol. 8 Issue 1. Deadline **30 December 2026**, stated on the call-for-papers poster.
-Open access, no publication fee. Submission is by email to the editor named on that poster; there is
-no portal and no account to create.
+## Where things stand (2026-12-26)
 
-## What is actually here
+- The paper is **with *Food Security* (Springer) as FOSE-D-26-01822**. Title: *Severe food insecurity in Nigeria's 774 local
+  government areas: what state averages hide*. It replaces FOSE-D-26-01711, which is closed.
+- **It must not be sent to any other journal while it is there.**
+- The Journal of Mathematical Sciences (NMC Abuja) call was cancelled. That route is closed.
+- Author: **Jerry Zachary Bannister** (family name *Bannister*), ORCID 0009-0002-3302-9558, sole author. Files from before
+  2026-12-26 may carry the wrong order "Jerry Bannister Zachary".
 
-- `IMG-20261119-WA0007.jpg` — the call for papers. **This is the authoritative style guide**, and
-  being an image nothing in it is greppable. Read it before formatting anything.
-- `MathematicsApplied Paper.txt` — a critique of a proposed model, plus a revised plan and a
-  six-stage agent workflow. **It is not the manuscript and contains no manuscript prose.**
+## Which files are live
 
-There is no `.tex`, no data, no code, no bibliography, and **no git repository** — so there is no
-undo. Copy a file before rewriting it. The original proposal that the critique attacks is also
-absent; only the critique survived, so "revise the paper" has nothing to revise yet.
+| Path | Status |
+|---|---|
+| `docs/resubmission-food-security/` | **live paper**, flat folder, own README |
+| `docs/submission-food-security/` | first version, frozen as sent |
+| `docs/manuscript/`, `paper.pdf`, `submission-email.txt`, `send_*.py` | NMC version, frozen as sent on 2026-11-24 |
+| `docs/theory.tex` | frozen; holds two errors, corrected in the live folder's `theory.tex` |
+| `data/derived/` | the artefacts behind every number |
+| `.scratch/` | git-ignored: build helpers, portal evidence, private notes |
 
-## Journal constraints (from the poster)
+## Rules for this paper
 
-- LaTeX or Word, 12 pt, A4, English.
-- Page 1 carries title, author names, affiliations, emails, abstract, subject classification and
-  keywords. In a multi-author paper the corresponding author must be listed **first**.
-- Abstract ≤ 250 words, single-spaced.
-- Body order is fixed: Introduction, Methods, Results, Discussion, Conclusions, Declaration,
-  References (APA 7th). Do not reorder, rename, or add sections at that level.
-- Tables and figures numbered `Table 1`, `Figure 1`, and referenced in the text in that form.
+1. **No number without the script that produced it.** After any edit to the text or tables run
+   `python scripts/check_resubmission_numbers.py`; it must report 0 missing.
+2. **Write for non-specialists.** Lead with who is food insecure and where. Proofs and technical detail go in the supplement.
+3. **Say "we found no ...", never "first", "novel" or "no one has".**
+4. **Every citation opened to at least its abstract**, metadata resolved through an API and never from memory; the citing
+   sentence asserts no more than the abstract states. Anything unopened stays out. A citation rule protects nothing if the
+   search is never run: a false claim about the Nigerian literature once passed because nobody searched.
+5. **"High-burden" (more than half of households) is our line, not an official threshold.** Say so wherever it is used.
+6. **The model does not extrapolate to a region with no data.** It understated the North East and North West by about half
+   when they were hidden. Never present estimates for the 120 unsurveyed LGAs as observations.
+7. **The pass marks were fixed before the tests; two of the four tests were not.** Never write that all four were.
+8. **No disability variable enters this paper**, in any role.
+9. **Editorial letters are confidential.** Keep decision letters, responses and cover letters out of tracked files.
+10. The journal's system needs every source file at one level. Details are in `PLAN.md`.
 
-## The finding that decides the model
+## Build and check
 
-Published Nigerian evidence puts global Moran's I for state food inflation at about 0.011 with
-p ≈ 0.353: no national spatial synchrony, only isolated hotspots (Kebbi) and coldspots (Rivers).
-A global CAR prior therefore smooths away exactly the heterogeneity this paper claims to find, and
-a referee will say so in the first paragraph.
+    Rscript scripts/food_security_profile.R        # household and zone results (needs the licensed microdata)
+    Rscript scripts/household_coefficients.R       # odds ratios; refit, asserts it matches the published model
+    Rscript scripts/food_security_targeting.R      # state-rule results and Figures 1-3
+    python  scripts/check_resubmission_numbers.py  # typed numbers against data/derived/
+    cd docs/resubmission-food-security && pdflatex main && pdflatex main   # and the same for supplementary
 
-Any model built here is localised — BYM2 with a heavy-tailed outlier component, a mixture of CARs,
-or spatially varying coefficients — and the paper must show a global CAR benchmark losing the Kebbi
-shock while the localised model keeps it. Reverting to a global CAR prior is a regression, not a
-simplification.
+`pdflatex` is TinyTeX, under `%APPDATA%\TinyTeX\bin\windows`. Never redirect its output to `main.out`; hyperref owns that name.
 
-That Moran's I figure is secondhand, quoted in the `.txt` from a paper nobody here has opened.
-Trace it to the real source and the real number before it enters the manuscript, and report the
-number you found rather than the one you were handed.
+## CPI panel (kept, not used in this paper)
 
-## Working with `MathematicsApplied Paper.txt`
-
-- Its mathematics is mangled by text extraction: symbols are duplicated and broken across lines
-  (`u s u s`, `λ st λ st`). Never copy an equation out of it. Re-derive in LaTeX or from the cited
-  source.
-- Everything in it is one AI reviewer's assertion. Its novelty verdicts, its comparison table and
-  its citations (Khan et al. 2026, Adam et al. 2025, the 2024 scale-mixture CAR paper, the 2025
-  Springer chapter on heavy-tailed spatial effects) need independent confirmation, including that
-  the claim attributed to each source is actually in it.
-- Its six-stage workflow is the plan of record for the paper's structure. It is not an instruction
-  to run those prompts verbatim.
-
-## Non-negotiables for this paper
-
-1. **Identifiability is a Methods subsection, not a caveat.** Sum-to-zero constraints on the spatial
-   and time effects, plus an argument that the scale parameters are separable from the error
-   variance. The standing objection is that the model may be reallocating variance between the
-   scale parameters and the error rather than learning a heavy-tailed spatial shock.
-2. **The policy quantity must be derived, not asserted.** Latent scale parameters are not a finding
-   a central bank can act on. Ship a posterior tail probability and a conditional tail expectation
-   at a stated inflation threshold, computed from the same MCMC draws without new likelihood
-   evaluations.
-3. **Say which novelty is claimed.** Novel application is not novel method; claim one and scope the
-   other, because the prior itself is a recombination of existing scale-mixture and CAR work.
-4. **Computational claims need evidence.** With 37 states over many months the latent scale
-   parameters run into the thousands; mixing, convergence diagnostics and cost have to be shown,
-   not assumed.
-5. **Every citation opened to at least its abstract, and no number without the script that produced it.**
-   The original rule was full text or nothing; applied honestly it produced four references, and while it
-   was in force a claim about the Nigerian literature went into the Introduction that was simply false.
-   The rule since 2026-11-24: metadata resolved through an API and never from memory; the abstract read
-   verbatim; the citing sentence asserts no more than that abstract states; a title-only citation only
-   where the title itself states the estimand, or for a named method's existence. Anything unopened stays
-   out, and the list does not grow to hit a number. **The lesson worth keeping: a citation rule protects
-   nothing if the search is never run.**
+The next section documents the NBS price panel the project started from. It is built and verified, but no number in the paper
+depends on it.
 
 ## Data source — settled, do not re-search
 
@@ -141,7 +115,7 @@ quarantined in `data/panel/quarantined.csv`. 2022-08 is missing Cross River beca
 name across lines. `qa_panel.py` is still the old version — it does not apply the quarantine or print
 the annual test.
 
-## Direction from 2026-11-22 — NDHS 2024, food insecurity
+## Outcome and state-level facts (decided 2026-11-22)
 
 The paper is a small-area estimation of **severe household food insecurity** from the NDHS 2024,
 not the CPI panel. The CPI panel is retained only as a possible area-level covariate. Measured on
@@ -288,8 +262,9 @@ as a benchmark, not an identity.
   session.
 - **Data-use scope, decided 2026-11-22: the outcome is food insecurity.** The DHS registration is
   titled "Curb Cut: disability prevalence and poverty in Nigeria", so the project description must be
-  amended on the DHS site (an edit to the existing project, not a new registration) before submission,
-  and a PDF of the paper sent to references@dhsprogram.com. **No disability variable enters this paper
+  amended on the DHS site (an edit to the existing project, not a new registration), and a PDF of the paper
+  sent to references@dhsprogram.com on publication. **Amendment still outstanding on 2026-12-26.** Text
+  ready in `.scratch/dhs-amendment.txt`; the author logs in himself. **No disability variable enters this paper
   at all** - not as outcome, not as covariate, not in the discussion. Do not re-litigate this framing.
 - **Repository.** Public at https://github.com/batestguy/food-insecurity-nigeria (`main`). **Code is MIT,
   results and documentation are CC BY 4.0** (`DATA_LICENSE.md`). Licensed microdata, household-level

@@ -1,47 +1,135 @@
-# Food insecurity in Nigeria — small-area estimation at LGA level
+# Severe food insecurity in Nigeria's 774 local government areas: what state averages hide
 
-Bayesian small-area estimates of **severe household food insecurity** for Nigeria's 774 Local Government
-Areas, from the 2024 Nigeria Demographic and Health Survey, fitted in R-INLA.
+The paper, code and area-level results: how common severe food insecurity is in each local government area (LGA), estimated
+from 39,877 households in the 2024 Nigeria Demographic and Health Survey with a Bayesian spatial model in R-INLA.
 
-The question is not "what is the national rate" but **how many LGAs are above a crisis line, and how sure
-can we be of that count** — a question that needs the *joint* posterior, and that a method reporting only
-per-area estimates cannot answer.
+**The short version.** Nearly three in ten Nigerian households were severely food insecure in 2023–24. In about 115 of the
+774 LGAs it was more than half of households, and close to half of those LGAs sit in states whose average looks better. Choosing
+states by their average would miss them. The repository also shows how sure we can be of that count, and where we cannot be.
 
-📄 **Current manuscript (December 2026):** [`docs/resubmission-food-security/main.pdf`](docs/resubmission-food-security/main.pdf) · **Earlier version:** [`paper.pdf`](paper.pdf) · 🎬 **Two-minute walkthrough:**
+📄 **Current manuscript (December 2026):** [`docs/resubmission-food-security/main.pdf`](docs/resubmission-food-security/main.pdf) · **Earlier version:** [`paper.pdf`](paper.pdf) · 🎬 **Two-minute walkthrough (earlier version):**
 [`ConferenceMaths-walkthrough-olufunmi.mp4`](https://cdn.jsdelivr.net/gh/batestguy/food-insecurity-nigeria@main/ConferenceMaths-walkthrough-olufunmi.mp4)
 
 <p align="center">
-  <img src="docs/figures/paper_page1.png" width="460" alt="First page of the manuscript: title, author, abstract, subject classification and keywords">
+  <a href="docs/resubmission-food-security/main.pdf"><img src="docs/figures/paper_page1.png" width="460" alt="First page of the current manuscript, Severe food insecurity in Nigeria's 774 local government areas: what state averages hide, by Jerry Zachary Bannister, with its abstract and keywords"></a>
 </p>
 
 ---
 
-## Findings
+## Main findings
 
-At a threshold of 50% of households severely food insecure (`hfs_sev ≥ 0.5`, all eight food-insecurity
-items affirmed):
+| Question | Answer | Artefact in `data/derived/` |
+|---|---|---|
+| How many households are severely food insecure? | 29.1% (28.1–30.1) | `fs_profile_households.csv` |
+| Does it follow poverty? | 46.4% of the poorest fifth, 10.5% of the richest | `fs_profile_households.csv` |
+| Where is it worst? | North East 52.0%, North West 41.7%; North Central lowest at 16.0% | `fs_profile_households.csv` |
+| In how many LGAs are more than half of households affected? | **115 (101–130)**, home to about 28 million people | `fs_targeting.json` |
+| Where are those LGAs? | 93% in the North East and North West | `fs_profile.json` |
+| How many would a state-average rule miss? | **52 (40–64)**, or 45%, home to about 12 million people | `fs_targeting.json` |
+| What if nothing is assumed about the 120 unsurveyed LGAs? | anywhere from **87 to 231** | `identif_bounds.json` |
+| Can the model fill in a region with no data? | **No.** With the North East hidden it predicted 24.7%; households had reported 54.8% | `fs_targeting.json` |
 
-| | |
-|---|---|
-| National weighted prevalence | 29.1% (unweighted 27.74%) |
-| State range | 4.6% (Niger) to 85.0% (Yobe), median 23.5% |
-| Moran's I, severe measure | 0.204 (permutation p = 0.018) |
-| Moran's I, moderate-or-severe | −0.012 (p = 0.427) |
-| **LGAs above the line** | **115 of 774** (14.9%) |
-| 95% credible interval for that count | **101 to 130**, posterior sd 7.383 |
-| Independent variance term | 40.258 (sd 6.345) |
-| **Pairwise (spatial) term** | **14.248** — ratio 0.354 to the independent term |
-| Same ratio with an exchangeable area effect | 0.187 |
-| LGAs decided above / below / undecided | 32 / 509 / **40 in the 0.40–0.60 band** |
-| LGAs with no sampled cluster | 120 (15.5%), holding **11.04% of the population** |
-| **Count the design cannot place** | **87 to 231**, of which 120 is assumption |
-| Share of people in a crisis LGA | observed 13.72%, identified **10.63%–24.90%** |
+We call an LGA **high-burden** when more than half of its households are severely food insecure. That is this project's line, not
+an official threshold. The state-average rule is an illustration
+(support every LGA in the five states where at least half of households are affected), not the practice of any agency. Population
+figures are 2020 projections.
 
-**A method reporting only marginals would put the standard deviation at 6.345 instead of 7.383 — about 14%
-too small.** Roughly half of the pairwise term is shared uncertainty in the coefficients and half is
-geography: with an exchangeable rather than spatial area effect the ratio falls from 0.354 to 0.187.
+## Who is severely food insecure
 
-## What the data alone can and cannot settle
+| Household group | Severely food insecure (95% CI) | Share of all severely food insecure |
+|---|---|---|
+| **All households** | **29.1%** (28.1–30.1) | 100% |
+| North East | 52.0% (48.8–55.2) | 26.6% |
+| North West | 41.7% (39.6–43.9) | 36.7% |
+| South East | 19.8% (18.1–21.6) | 5.9% |
+| South West | 19.4% (17.8–21.2) | 13.3% |
+| South South | 17.1% (15.4–19.0) | 7.6% |
+| North Central | 16.0% (14.6–17.5) | 9.9% |
+| Poorest fifth | 46.4% (44.0–48.7) | 31.9% |
+| Second fifth | 38.0% (35.7–40.3) | 26.1% |
+| Middle fifth | 30.4% (28.6–32.2) | 20.9% |
+| Fourth fifth | 20.3% (19.0–21.8) | 14.0% |
+| Richest fifth | 10.5% (9.4–11.6) | 7.2% |
+
+Survey-weighted; `fs_profile_households.csv` has the remaining groups. The two northern zones at the top hold 40% of households
+but 63% of those severely food insecure. *Severely food insecure* means the household said yes to all eight food-insecurity
+questions, from worrying about food to going a whole day without eating.
+
+## Where the high-burden areas are
+
+![Two maps of Nigeria's 774 local government areas. Left: estimated share of households severely food insecure, highest in the North East and North West. Right: probability that more than half of households are affected, highest in Yobe and Taraba. White dots mark the 120 areas where no household was surveyed.](docs/figures/severe_food_insecurity_map.png)
+
+| Zone | LGAs | Unsurveyed | High-burden LGAs, expected (95% interval) |
+|---|---|---|---|
+| North East | 112 | 14 | 56 (49–64) |
+| North West | 186 | 32 | 51 (40–62) |
+| South East | 95 | 12 | 3 (0–6) |
+| South South | 123 | 24 | 2 (0–5) |
+| South West | 137 | 25 | 2 (0–4) |
+| North Central | 121 | 13 | 1 (0–4) |
+| **Nigeria** | **774** | **120** | **115 (101–130)** |
+
+It is easier to say how many than to name them. Only 32 LGAs have a probability above 95% of being high-burden, 509 are below 5%,
+and the other 233 are not settled by the survey. The total also depends on the line: 196 (180–213) at 40% of households, 61 (51–73)
+at 60%.
+
+## What state averages hide
+
+![One row per state, from Yobe at the top to Niger at the bottom. A black diamond marks the state average and small dots mark its local government areas. Orange dots, areas where more than half of households are affected, appear in several states whose average is below half, including Bauchi, Borno, Sokoto and Adamawa.](docs/figures/state_averages_and_lgas.png)
+
+In five states at least half of households were severely food insecure: Yobe, Taraba, Zamfara, Kano and Gombe. Supporting all 102
+LGAs in those states, and none elsewhere, would reach about 63 high-burden LGAs (55–71) and miss about 52 (40–64). Of the LGAs
+chosen, 38% (30–46%) would not be high-burden. Bauchi's average was 46%, but its LGAs ranged from 26% to 76%.
+
+## Areas that were never surveyed
+
+![Three bars. Surveyed areas only: 87 to 111 high-burden areas. All 774 areas with the model filling the gaps: 101 to 130. All 774 areas with nothing assumed about the 120 unsurveyed ones: 87 to 231.](docs/figures/high_burden_count_range.png)
+
+No household was interviewed in 120 LGAs, which hold 11.04% of the population. If nothing is assumed about them, the number of
+high-burden LGAs could be anywhere from **87 to 231**. Of that 144-wide range, 120 is missing information and not statistical noise.
+
+## How far the estimates can be trusted
+
+Areas were hidden from the model, predicted, and compared with what their households had reported. All four tests are shown whether
+they passed or failed. The pass marks (coverage 90–98%, average error within ±0.15, spread of errors 0.85–1.15) were fixed before
+any test ran and never changed. Two of the tests, the second and third rows, were added after the other two had reported, each
+specified before it was run. An asterisk marks a failure.
+
+| What was hidden | Hidden neighbours per LGA | Coverage | Average error | Spread of errors |
+|---|---|---|---|---|
+| Scattered LGAs, neighbours kept | 0.8 | 94.0% | −0.05 | 1.11 |
+| LGAs placed like the unsurveyed ones | 0.95 | 89.0%* | −0.06 | 1.18* |
+| LGAs with more neighbours hidden | 1.7 | 90.0% | −0.07 | 1.18* |
+| A whole geopolitical zone | 5.4 | 77.5%* | −0.65* | 1.65* |
+
+The estimates are dependable near surveyed places and not far from them. With the North East hidden the model predicted 24.7%
+where households had reported 54.8%; for the North West, 21.2% against 41.6%. Intervals for unsurveyed LGAs should be widened by
+about 18%. None of these tests validates the interval for the count.
+
+## Technical detail
+
+This part follows the [supplement](docs/resubmission-food-security/supplementary.pdf).
+
+### The model
+
+Household-level binomial with a BYM2 spatial field and an IID cluster effect:
+
+$$
+\mathrm{logit}\,\Pr(Y_h = 1) = \mathbf{x}_h'\boldsymbol{\beta} + u_{s(h)} + v_{c(h)},
+\qquad
+u_s = \sigma_u(\sqrt{\phi}\,\tilde{u}_s + \sqrt{1-\phi}\,\epsilon_s),
+$$
+
+with $\tilde{u}$ an intrinsic CAR field on the queen-contiguity graph (774 nodes, 2,230 edges, one
+connected component), $\epsilon$ IID, and $v$ an IID effect for the 1,380 survey clusters. Ten design
+columns from eight household covariates; no area-level covariates in the primary model.
+
+Posterior summaries: precision for the LGA field 0.904, **φ = 0.971 (0.902–0.997)** — the between-area
+variation is almost entirely spatially structured, the opposite of what the state-level analysis found —
+cluster precision 4.784, WAIC 37,942.17, mode status 0. There are 20,000 joint draws; the BYM2 field is
+read from prediction rows rather than reconstructed from the latent blocks.
+
+### Why the count needs more than separate area estimates
 
 Let $I_s(c) = \mathbf{1}\{\theta_s > c\}$ and $C(c) = \sum_{s=1}^{n} I_s(c)$. With marginals
 $p_s = \Pr\{I_s(c)=1\}$ and pairwise probabilities $P_{st} = \Pr\{I_s(c)=1, I_t(c)=1\}$,
@@ -65,71 +153,15 @@ something the data determine.
 ![The 774 area estimates, ordered, with the 120 unclustered areas drawn separately](docs/figures/fig1_lga_estimates.png)
 
 *Posterior mean prevalence by LGA, ordered, with 95% intervals. Areas with no sampled cluster (dashed) are
-drawn separately from those with at least one, because that distinction is the paper.*
+drawn separately from those with at least one.*
 
 ![Feasible variance range against the fitted value](docs/figures/fig2_feasible_variance.png)
 
 *The feasible range of the count's variance given the marginals, on a log axis so the fitted value is not
 flattered by the much larger upper bound.*
 
-## What the design cannot place
-
-120 of the 774 LGAs hold no sampled cluster. They are 15.5% of places but only 11.04% of people, so the
-identified set is narrower for people than for places. Treating each unclustered area as contributing
-either 0 or 1 gives an identified count of **87 to 231**: the observed 654 LGAs pin down 87–111, and the
-remaining 120 of the 144-wide interval is assumption, not evidence. The model's 101–130 sits inside it.
-
-This is a **posterior interval for the sample-analogue identified set**, not a frequentist confidence set;
-the lower endpoint is itself computed from model-smoothed prevalences and is conceded as such.
-
-![Identified interval against the model interval](docs/figures/fig3_identification.png)
-
-*What the design allows (87–231, with 87–111 pinned down by the observed areas) against what the model
-claims (101–130).*
-
-## Calibration: are the intervals worth anything?
-
-Four spatial holdout designs, with pass rules fixed **before** any fold was fitted, all reported whether
-they passed or failed.
-
-| Design | Exposure | Mean z | SD z | Coverage | Verdict |
-|---|---|---|---|---|---|
-| Whole region removed | 5.4 | −0.654 | 1.648 | **0.775** | fails all three |
-| Single area, neighbours kept | 0.82 | −0.052 | 1.111 | **0.940** | passes all three |
-| Matched over-exposure | 1.67 | −0.068 | 1.181 | 0.900 | fails on spread |
-| **At the exposure the 120 actually face** | **0.95** | −0.058 | 1.178 | **0.890** | fails on spread and coverage |
-
-*Exposure* is the mean number of a held-out area's neighbours that no fit ever sees. Coverage at the
-exposure that matters is **0.890, not the nominal 0.95**. Widening unsampled-area intervals by
-**k = 1.178** raises coverage to 0.940, validated out of fold (0.875, 1.000, 0.925, 0.975, 0.950).
-
-Interpolation among sampled neighbours is calibrated; extrapolation to a region with no local observations
-is not (in-sample correlation with direct estimates 0.975, single-area 0.768, whole-region 0.195). The
-count interval is **not** validated by any of these tests, and the paper says so.
-
-![Coverage of the four designs against nominal 0.95](docs/figures/fig4_calibration.png)
-
-*Four designs against the nominal level and the pre-declared band. The points are not joined, because the
-evidence does not support a coverage curve.*
-
-## Model
-
-Household-level binomial with a BYM2 spatial field and an IID cluster effect:
-
-$$
-\mathrm{logit}\,\Pr(Y_h = 1) = \mathbf{x}_h'\boldsymbol{\beta} + u_{s(h)} + v_{c(h)},
-\qquad
-u_s = \sigma_u(\sqrt{\phi}\,\tilde{u}_s + \sqrt{1-\phi}\,\epsilon_s),
-$$
-
-with $\tilde{u}$ an intrinsic CAR field on the queen-contiguity graph (774 nodes, 2,230 edges, one
-connected component), $\epsilon$ IID, and $v$ an IID effect for the 1,380 survey clusters. Ten design
-columns from eight household covariates; no area-level covariates in the primary model.
-
-Posterior summaries: precision for the LGA field 0.904, **φ = 0.971 (0.902–0.997)** — the between-area
-variation is almost entirely spatially structured, the opposite of what the state-level analysis found —
-cluster precision 4.784, WAIC 37,942.17, mode status 0. Thirty are 20,000 joint draws; the BYM2 field is
-read from prediction rows rather than reconstructed from the latent blocks.
+A method treating LGAs as independent would put the standard deviation of the count at 6.345 instead of 7.383, about 14% too
+small. The ratio of the pairwise term to the independent term is 0.354, and 0.187 with an exchangeable area effect.
 
 ## Reproducing
 
@@ -147,20 +179,29 @@ Rscript scripts/calibration_spatial.R         # design 1: whole region removed
 Rscript scripts/calibration_lga_cv.R          # design 2: single areas, neighbours kept
 Rscript scripts/calibration_matched_exposure.R
 Rscript scripts/calibration_exact_exposure.R  # design 4: the 120 areas' own exposure
-Rscript scripts/make_figures.R                # the four figures above
+Rscript scripts/make_figures.R                # the two figures under Technical detail
+Rscript scripts/food_security_profile.R       # results by household group, zone and state
+Rscript scripts/household_coefficients.R      # odds ratios (refit, checked against the published fit)
+Rscript scripts/food_security_targeting.R     # state-average rule and the paper's three figures
+python scripts/check_resubmission_numbers.py  # 61 typed numbers and table rows against the saved results
 ```
 
-Every number in this file is produced by one of those scripts and stored as JSON under `data/derived/`.
+The last command needs no licensed data, so anyone can run it.
+
+Every number in this file is produced by one of those scripts and stored as JSON or CSV under `data/derived/`.
 
 ## Repository map
 
 | Path | Contents |
 |---|---|
-| `docs/manuscript/` | LaTeX sources of the paper; `paper.pdf` at the root is the built copy |
-| `docs/theory.tex` | Four propositions with proofs, and a numerical table checking them |
+| `docs/resubmission-food-security/` | **Current paper** and supplement, with sources |
+| `docs/submission-food-security/` | First *Food Security* version, kept as sent |
+| `docs/manuscript/`, `paper.pdf` | Earliest version, written for a call that was later cancelled |
+| `docs/theory.tex` | Propositions and proofs, first version. Two statements in it are wrong; the corrected copy is in the current paper's folder |
 | `data/derived/` | Area-level results as JSON/CSV — the artefacts behind every number above |
 | `data/public/` | Boundaries and other redistributable inputs |
 | `scripts/` | One script per stage, as listed above |
+| `AGENTS.md` | Rules, verified facts and data traps for anyone (or any tool) working on this repository |
 | `PLAN.md` | Phase-by-phase state, defect register, what remains unproven |
 | `.agent/` | Ticket reports: what was asked, what was verified, what is still open |
 
@@ -199,21 +240,20 @@ as "novel" or "first".
 ## Citing
 
 ```bibtex
-@article{zachary2026bounds,
-  author  = {Zachary, Jerry Bannister},
-  title   = {Sharp bounds for the number of areas above a threshold, with a spatial
-             cross-validation protocol: severe household food insecurity in Nigerian
-             local government areas},
-  year    = {2026},
-  note    = {Manuscript under review, Journal of Mathematical Sciences (NMC Abuja)},
-  url     = {https://github.com/batestguy/food-insecurity-nigeria}
+@unpublished{bannister2026severe,
+  author = {Bannister, Jerry Zachary},
+  title  = {Severe food insecurity in Nigeria's 774 local government areas: what state averages hide},
+  year   = {2026},
+  note   = {Manuscript submitted for publication},
+  url    = {https://github.com/batestguy/food-insecurity-nigeria}
 }
 ```
 
+Please also cite the survey; see `DATA_LICENSE.md`.
+
 ## Status
 
-The manuscript is complete — 28 pages, all seven required sections, twenty verified references — and is
-being prepared for submission to the *Journal of Mathematical Sciences*, National Mathematical Centre
-Abuja, Vol. 8 Issue 1 (deadline 30 December 2026). `PLAN.md` carries the phase-by-phase state and the
-defect register; `.agent/` holds the per-ticket verification reports, including the two occasions where a
-claim in an earlier draft was found to be wrong and corrected.
+**Submitted to *Food Security* (Springer) on 26 December 2026. It has not been accepted or published.** Earlier versions had a
+different title and focus. What was wrong in them and has been corrected is listed in the
+[current paper's README](docs/resubmission-food-security/README.md). `PLAN.md` carries the state and the defect register;
+`.agent/` holds the per-ticket verification reports.
