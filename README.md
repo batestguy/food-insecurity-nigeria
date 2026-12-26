@@ -115,9 +115,9 @@ This part follows the [supplement](docs/resubmission-food-security/supplementary
 Household-level binomial with a BYM2 spatial field and an IID cluster effect:
 
 $$
-\mathrm{logit}\,\Pr(Y_h = 1) = \mathbf{x}_h'\boldsymbol{\beta} + u_{s(h)} + v_{c(h)},
+\mathrm{logit} \Pr(Y_h = 1) = \mathbf{x}_h'\boldsymbol{\beta} + u_{s(h)} + v_{c(h)},
 \qquad
-u_s = \sigma_u(\sqrt{\phi}\,\tilde{u}_s + \sqrt{1-\phi}\,\epsilon_s),
+u_s = \sigma_u(\sqrt{\phi} \tilde{u}_s + \sqrt{1-\phi} \epsilon_s),
 $$
 
 with $\tilde{u}$ an intrinsic CAR field on the queen-contiguity graph (774 nodes, 2,230 edges, one
@@ -131,8 +131,8 @@ read from prediction rows rather than reconstructed from the latent blocks.
 
 ### Why the count needs more than separate area estimates
 
-Let $I_s(c) = \mathbf{1}\{\theta_s > c\}$ and $C(c) = \sum_{s=1}^{n} I_s(c)$. With marginals
-$p_s = \Pr\{I_s(c)=1\}$ and pairwise probabilities $P_{st} = \Pr\{I_s(c)=1, I_t(c)=1\}$,
+Let $I_s(c) = \mathbf{1}\lbrace \theta_s > c \rbrace$ and $C(c) = \sum_{s=1}^{n} I_s(c)$. With marginals
+$p_s = \Pr\lbrace I_s(c)=1 \rbrace$ and pairwise probabilities $P_{st} = \Pr\lbrace I_s(c)=1, I_t(c)=1 \rbrace$,
 
 ![The mean is the sum of the marginal probabilities; the variance adds twice the sum over pairs of (P_st - p_s p_t)](docs/figures/eq_count_identity.png)
 
