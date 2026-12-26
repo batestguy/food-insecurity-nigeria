@@ -46,7 +46,8 @@ re-read the grid; `.tex` files typed as Electronic Supplementary Material are no
 attach `main.pdf` beside `main.tex`, or the paper prints twice; the author logs in himself.
 
 **Open**
-- **DHS project description** still covers only disability and poverty. The amendment is outstanding. Text is ready in `.scratch/dhs-amendment.txt`; the author must log in.
+- ~~DHS project description~~ **Done 2026-12-26, after submission.** Food insecurity was added to the existing project on the DHS
+  site; the original text was kept, and the saved version was reopened and matched. Nigeria access is unchanged.
 - AI-use statement: none, by the author's decision (2026-12-05, repeated 2026-12-26).
 - Send a PDF to references@dhsprogram.com when the paper is published.
 

@@ -20,8 +20,8 @@ SHA-256 verified against the original manifest after copying.
 - No attempt at re-identification; the cluster coordinates are displaced by design.
 - **A PDF of every publication must be sent to references@dhsprogram.com.**
 - Use is scoped to the registered project. A paper's outcome must sit inside that description, or the
-  registration must be amended. **The food-insecurity outcome is not in it yet (checked against the notes on
-  2026-12-26); the amendment is outstanding.**
+  registration must be amended. **The food-insecurity outcome was added to the
+  description on 2026-12-26.**
 
 `ge/` holds the cluster coordinates (`NGGE8AFL`) and the geospatial covariates (`NGGC8AFL`), downloaded and verified on
 2026-11-22: 1,380 geocoded clusters match 1,380 microdata clusters. The same terms apply.

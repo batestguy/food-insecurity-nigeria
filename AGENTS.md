@@ -261,10 +261,9 @@ as a benchmark, not an identity.
   Delete `%LOCALAPPDATA%\Temp\opencode\dhs_cookies.json` and the `brave-dhs-profile` folder — both hold the
   session.
 - **Data-use scope, decided 2026-11-22: the outcome is food insecurity.** The DHS registration is
-  titled "Curb Cut: disability prevalence and poverty in Nigeria", so the project description must be
-  amended on the DHS site (an edit to the existing project, not a new registration), and a PDF of the paper
-  sent to references@dhsprogram.com on publication. **Amendment still outstanding on 2026-12-26.** Text
-  ready in `.scratch/dhs-amendment.txt`; the author logs in himself. **No disability variable enters this paper
+  titled "Curb Cut: disability prevalence and poverty in Nigeria". Its description was **amended on 2026-12-26** to
+  cover severe household food insecurity by LGA (an edit to the existing project; the title is unchanged). A PDF of the
+  paper goes to references@dhsprogram.com on publication. **No disability variable enters this paper
   at all** - not as outcome, not as covariate, not in the discussion. Do not re-litigate this framing.
 - **Repository.** Public at https://github.com/batestguy/food-insecurity-nigeria (`main`). **Code is MIT,
   results and documentation are CC BY 4.0** (`DATA_LICENSE.md`). Licensed microdata, household-level
